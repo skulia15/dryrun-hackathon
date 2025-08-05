@@ -1,0 +1,6 @@
+export type { CreateDelegationInput } from './createDelegation.input'
+export type { DelegationInput } from './delegation.input'
+export type { DelegationsInput } from './delegations.input'
+export type { UpdateDelegationInput } from './updateDelegation.input'
+export type { PatchDelegationInput } from './patchDelegation.input'
+export type { DeleteDelegationInput } from './deleteDelegation.input'

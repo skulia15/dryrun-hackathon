@@ -1,0 +1,50 @@
+---
+description: Contribution Workflow - Collaboration and git tools
+globs: 
+alwaysApply: false
+---
+# Contribution Workflow
+
+## Pull Request Process
+- Follow the standard GitHub Pull Request (PR) workflow
+- Open a PR against the main branch
+- Ensure CI process runs successfully on your code
+- Request code review from appropriate team members
+- Address all feedback before merging
+- After approval, merge to main
+
+## Continuous Integration
+- All code changes trigger automated CI processes
+- Tests must pass before code can be merged
+- Code quality checks are run automatically
+- Build verification ensures the application compiles correctly
+
+## Continuous Delivery
+- Merges to main automatically create Docker containers
+- Containers are deployed to the Dev environment
+- Changes flow through environments based on the CD process
+- Each environment requires specific approvals
+
+## Contribution Expectations
+- Implement complete business logic
+- Write comprehensive tests
+- Provide thorough documentation
+- Configure appropriate logging
+- Set up metrics for monitoring
+- Follow established code standards
+
+## Code Review Guidelines
+- Review for functionality and correctness
+- Check test coverage and quality
+- Verify documentation is complete
+- Ensure code follows project standards
+- Look for security and performance issues
+- Validate accessibility compliance
+
+## Quality Gates
+- All automated tests must pass
+- Code coverage must meet minimum thresholds
+- No critical or high severity issues from static analysis
+- Documentation must be complete and accurate
+- Changes must be reviewed and approved
+

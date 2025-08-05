@@ -1,0 +1,7 @@
+mutation UpdateResource($id: ID!, $title: String, $description: String) {
+  updateResource(id: $id, title: $title, description: $description) {
+    id
+    title
+    description
+  }
+}

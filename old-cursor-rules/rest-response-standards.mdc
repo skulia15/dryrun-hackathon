@@ -1,0 +1,94 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# REST Response Standards
+
+## Content Type
+
+REST APIs should use appropriate content types in responses. JSON is preferred by default, but multiple content types can be supported.
+
+### Common Content Types
+
+| Content Type | Description |
+|-------------|-------------|
+| `application/json` | **Default**. Content type for a JSON response body. |
+| `application/problem+json` | Content type for the Problem JSON error object for 4xx and 5xx status codes. |
+| `application/xml` | Content type for an XML response body. Used when XML is unreadable by casual users. |
+| `text/xml` | Content type for an XML response body. Used when XML is readable by casual users. |
+
+- Clients can specify the desired content type using the `Accept` header
+- For detailed error responses, use application-defined errors in an error object within the response body
+
+## HTTP Status Codes
+
+REST APIs should use appropriate HTTP status codes to clearly indicate the result of request processing.
+
+### General Status Codes
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 401 | Unauthorized | When client fails to authenticate |
+| 403 | Forbidden | When client is authenticated but lacks necessary permissions |
+| 404 | Not Found | When the static path of the request does not exist on the server |
+| 500 | Server Error | When the server encounters unexpected errors (include an errors object when possible) |
+
+### Method-Specific Status Codes
+
+#### GET (Retrieving resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | On successful retrieval. Return even if collection is empty or user lacks permission (return empty array) |
+| 204 | No Content | When a single requested resource doesn't exist or user lacks permission to access it |
+
+Note: When a parent resource of a sub-resource collection is not found or user lacks sufficient permissions, return 204.
+
+#### POST (Creating resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 201 | Created | When resource is successfully created. Include created resource in response body |
+| 202 | Accepted | When request is accepted for processing but may not be completed yet |
+| 303 | See Other | When resource already exists. Include `Location` header with URI of existing resource |
+| 400 | Bad Request | When request is invalid (resource exists or contains invalid fields) |
+
+#### PUT (Updating resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is successfully updated. Include updated resource in response body |
+| 204 | No Content | When resource is not found or user lacks permission to update it |
+| 400 | Bad Request | When request is invalid (resource contains invalid fields) |
+
+#### PATCH (Partial updates)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is successfully updated. Include updated resource in response body |
+| 204 | No Content | When resource is not found or user lacks permission to update it |
+| 400 | Bad Request | When request is invalid (resource contains invalid fields) |
+
+#### DELETE (Removing resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is deleted and response needs to include content |
+| 204 | No Content | When resource is deleted, doesn't exist, or user lacks permission to delete it (and no content in response) |
+
+## Status Code Matrix
+
+| Code | Meaning | GET | POST | PUT | PATCH | DELETE |
+|------|---------|-----|------|-----|-------|--------|
+| 200 | OK | X | | X | X | X |
+| 201 | Created | | X | | | |
+| 202 | Accepted | | X | | | |
+| 204 | No Content | X | | X | X | X |
+| 303 | See Other | | X | | | |
+| 400 | Bad Request | | X | X | X | |
+| 401 | Unauthorized | X | X | X | X | X |
+| 403 | Forbidden | X | X | X | X | X |
+| 404 | Not Found | X | X | X | X | X |
+| 500 | Server error | X | X | X | X | X |
+

@@ -1,0 +1,24 @@
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Dependencies
+node_modules/
+
+# Misc
+.git/
+.github/
+.vscode/
+.DS_Store
+*.log
+coverage/
+
+# Generated files
+public/
+*.generated.*
+*.graphql.ts
+
+# Ignore island-monorepo-stuff directory
+island-monorepo-stuff/ 

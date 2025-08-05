@@ -1,0 +1,5 @@
+export type { MessageType, messageEndpoint } from './lib/message'
+export type { type Message } from './lib/message'
+export type { MessageModule } from './lib/message.module'
+export type { MessageService } from './lib/message.service'
+export type { messageModuleConfig } from './lib/message.config'

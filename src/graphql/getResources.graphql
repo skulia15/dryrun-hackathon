@@ -1,0 +1,7 @@
+query GetResources {
+  resources {
+    id
+    title
+    description
+  }
+}

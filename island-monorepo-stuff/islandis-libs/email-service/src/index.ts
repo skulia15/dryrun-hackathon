@@ -1,0 +1,5 @@
+export type { EmailModule } from './lib/email.module'
+export type { EmailService } from './lib/email.service'
+export type { emailModuleConfig } from './lib/email.config'
+export * from './types'
+export type { AdapterService } from './tools/adapter.service'

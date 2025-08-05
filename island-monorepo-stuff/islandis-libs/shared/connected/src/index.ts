@@ -1,0 +1,6 @@
+export type { CompanyList } from './lib/skilavottord/CompanyList/CompanyList'
+export type { CompanyListConnected } from './lib/skilavottord/CompanyList/CompanyListConnected'
+export type { GeneralPetitionLists } from './lib/generalPetition/GeneralPetitionLists/GeneralPetitionLists'
+export type { SignatureLists } from './lib/SignatureLists/SignatureLists'
+export type { RealEstateAgentsList } from './lib/RealEstateAgentsList/RealEstateAgentsList'
+export type { LawyersList } from './lib/LawyersList/LawyersList'

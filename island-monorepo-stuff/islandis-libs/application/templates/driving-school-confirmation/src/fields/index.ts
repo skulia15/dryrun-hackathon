@@ -1,0 +1,5 @@
+export type { default as ViewStudent } from './StudentInfo'
+export type { default as SchoolConfirmed } from './SchoolConfirmed'
+export type { default as ConfirmationDate } from './ConfirmationDate'
+export type { default as SelectSchool } from './SelectSchool'
+export type { default as NationalIdwithName } from './NationalIdWithName'

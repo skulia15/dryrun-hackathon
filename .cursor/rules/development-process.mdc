@@ -1,0 +1,127 @@
+---
+description: Development Process Standards
+globs: 
+alwaysApply: false
+---
+# Development Process Standards
+
+## 1. Code Development and Structure
+
+### 1.1 Code Repository
+- All code must be submitted to the monorepo on GitHub
+- Follow established directory structure and organization patterns
+- Leverage code reuse across the organization
+
+### 1.2 Code Quality Standards
+- Use ESLint for static code analysis
+- Configure project-specific linting rules
+- Enforce consistent coding styles
+- Address all linting warnings and errors
+
+### 1.3 Code Formatting
+- Use Prettier for automated code formatting
+- Maintain consistent formatting across the codebase
+- Configure formatting rules in project configuration
+- Run formatting as part of the development workflow
+
+### 1.4 Type Safety
+- Leverage TypeScript's static typing
+- Define proper interfaces and types
+- Avoid using `any` type where possible
+- Generate types from schemas (GraphQL, OpenAPI)
+
+## 2. Testing and Quality Assurance
+
+### 2.1 Testing Practices
+- Use Jest for unit and integration testing
+- Implement Playwright for end-to-end testing
+- Write tests for all new functionality
+- Maintain high test coverage for critical code paths
+- Focus on E2E tests that verify complete user flows
+
+### 2.2 Quality Assurance
+- Test changes in appropriate environments before production
+- Verify accessibility requirements are met
+- Conduct cross-browser and cross-device testing
+- Check for performance regressions
+
+### 2.3 Quality Metrics
+- Track code quality metrics
+- Monitor test coverage over time
+- Identify areas that need improvement
+- Set quality gates for CI/CD pipelines
+
+## 3. Contribution Workflow
+
+### 3.1 Pull Request Process
+- Follow the standard GitHub Pull Request (PR) workflow
+- Open a PR against the main branch
+- Ensure CI process runs successfully on your code
+- Request code review from appropriate team members
+- Address all feedback before merging
+- After approval, merge to main
+
+### 3.2 Code Review Guidelines
+- All code changes must be reviewed by at least one other developer
+- Review for functionality and correctness
+- Check test coverage and quality
+- Verify documentation is complete
+- Ensure code follows project standards
+- Look for security and performance issues
+- Validate accessibility compliance
+
+### 3.3 Contribution Expectations
+- Implement complete business logic
+- Write comprehensive tests
+- Provide thorough documentation
+- Configure appropriate logging
+- Set up metrics for monitoring
+- Follow established code standards
+
+## 4. Continuous Integration and Delivery
+
+### 4.1 Continuous Integration
+- All code changes trigger automated CI processes
+- Tests must pass before code can be merged
+- Code quality checks are run automatically
+- Build verification ensures the application compiles correctly
+- Run tests automatically on each commit
+- Maintain high test coverage
+
+### 4.2 Continuous Delivery
+- Merges to main automatically create Docker containers
+- Containers are deployed to the Dev environment
+- Changes flow through environments based on the CD process
+- Each environment requires specific approvals
+- Deploy changes to testing environment before production
+- Enable stakeholders to review implementations before release
+- Implement automated deployment pipelines
+- Use feature flags for controlled rollouts when appropriate
+
+### 4.3 Quality Gates
+- All automated tests must pass
+- Code coverage must meet minimum thresholds
+- No critical or high severity issues from static analysis
+- Documentation must be complete and accurate
+- Changes must be reviewed and approved
+
+## 5. Monitoring and Maintenance
+
+### 5.1 Monitoring and Observability
+- Implement appropriate logging
+- Set up monitoring and alerting
+- Create dashboards for service health and performance
+- Track and analyze errors in production
+
+### 5.2 Refactoring and Improvement
+- Continuously improve code quality through refactoring
+- Address technical debt proactively
+- Follow the boy scout rule: leave the code better than you found it
+- Document significant refactoring decisions
+
+### 5.3 Documentation
+- Document all APIs
+- Create and maintain technical documentation
+- Document architecture decisions in ADRs (Architecture Decision Records)
+- Maintain up-to-date README files for all projects
+

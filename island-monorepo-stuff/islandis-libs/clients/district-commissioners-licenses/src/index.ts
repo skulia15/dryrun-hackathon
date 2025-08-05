@@ -1,0 +1,5 @@
+export * from './lib/districtCommissionersLicenses.module'
+export type { DistrictCommissionersLicensesService } from './lib/districtCommissionersLicenses.service'
+export type { RettindiFyrirIslandIsApi } from '../gen/fetch'
+export type { DistrictCommissionersLicensesClientConfig } from './lib/districtCommissionersLicenses.config'
+export type { DistrictCommissionersLicenseStatus } from './lib/districtCommissionersLicenses.types'

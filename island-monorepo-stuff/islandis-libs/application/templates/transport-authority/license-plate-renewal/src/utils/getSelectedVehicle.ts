@@ -1,0 +1,13 @@
+import { getValueViaPath } from '@/islandis/application/core'
+import { ExternalData, FormValue } from '@/islandis/application/types'
+import { PlateOwnership } from '../shared'
+
+export const getSelectedVehicle = (
+  externalData: ExternalData,
+  answers: FormValue,
+): PlateOwnership | undefined => {
+  const currentVehicleList =
+    (externalData?.['myPlateOwnershipList']?.data as PlateOwnership[]) || []
+  const vehicleValue = getValueViaPath(answers, 'pickPlate.value', '') as string
+  return currentVehicleList[parseInt(vehicleValue, 10)]
+}

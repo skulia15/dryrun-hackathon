@@ -1,0 +1,6 @@
+export type { SmartSolutionsModule } from './lib/smartSolutions.module'
+export type { SmartSolutionsService } from './lib/smartSolutions.service'
+export type { SmartSolutionsConfig } from './lib/smartSolutions.config'
+export type { RevokePassData } from './lib/types/responses.type'
+export type { Result } from './lib/types/result.type'
+export * from '../gen/schema'

@@ -1,0 +1,87 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Pagination Standards
+
+## General Requirements
+- All services must support pagination from the beginning, even for small datasets
+- Adding pagination later would introduce breaking changes to service interfaces
+- Use cursor-based pagination rather than offset-based pagination
+- Cursor pagination prevents missing or duplicate data problems that offset methods have
+
+## Cursor Pagination
+- Return a cursor in the response as a pointer to a specific item in the dataset
+- Base cursors on unique sequential field(s)
+- Encode cursors as Base64 strings
+
+## Response Structure
+```typescript
+interface GetResponse {
+  data: T[]            // Array of items (can have domain-specific name)
+  pageInfo: {
+    hasPreviousPage?: boolean  // Whether there are more items before
+    hasNextPage: boolean       // Whether there are more items after
+    startCursor?: string       // Base64 encoded cursor to the first item
+    endCursor: string          // Base64 encoded cursor to the last item
+  }
+  totalCount: number   // Total number of items available on the server
+}
+```
+
+### Example Response
+```json
+{
+  "users":[
+    { "id": "1001", "name": "Einar"},
+    { "id": "1002", "name": "Erlendur"},
+    { "id": "1003", "name": "Valdimar"}
+  ],
+  "pageInfo": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "startCursor": "aWQ6MTAwMQ==",
+    "endCursor": "aWQ6MTAwMw=="
+  },
+  "totalCount": 25
+}
+```
+
+## PageInfo Object
+```typescript
+interface PageInfo {
+  hasPreviousPage?: boolean  // Optional but should be provided
+  hasNextPage: boolean       // Required
+  startCursor?: string       // Optional but should be provided
+  endCursor: string          // Required
+}
+```
+
+- `hasPreviousPage` and `hasNextPage`: Boolean flags indicating if more items exist
+- `startCursor` and `endCursor`: Base64 encoded strings pointing to items
+
+## Query Parameters
+Services must support these query parameters for pagination:
+
+- `limit`: Controls the number of results in a request
+  - Server should define a default value
+  - Example: `?limit=10`
+
+- `before`: Used to get the previous page
+  - Value should be the `startCursor` from previous response
+  - Example: `?before=aWQ6MTAwMQ==&limit=10`
+
+- `after`: Used to get the next page
+  - Value should be the `endCursor` from previous response
+  - Example: `?after=aWQ6MTAwMw==&limit=10`
+
+Note: Client should send either `before` OR `after` in a single request, not both.
+
+## Implementation Notes
+- The Island.is monorepo provides a library with:
+  - DTO objects for PageInfo
+  - Pagination query objects
+  - Extensions for paginated Sequelize queries
+- Use this library when implementing pagination in your services
+

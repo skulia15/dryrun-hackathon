@@ -1,0 +1,49 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Open Source Standards
+
+## General Requirements
+- Develop new software as free and open-source whenever possible
+- Apply permissive open-source licenses (MIT for code, CC BY 4.0 for documentation)
+- Ensure vendors release all rights to their work for open-source publication
+- Host code publicly on GitHub
+
+## Code Quality for Open Source
+- Maintain high code quality standards for public code
+- Write comprehensive documentation
+- Create clear contribution guidelines
+- Maintain good test coverage
+
+## Documentation
+- Document all APIs thoroughly
+- Create user and developer documentation
+- Maintain up-to-date README files
+- Document architecture decisions
+
+## External Contributions
+- Establish clear processes for accepting external contributions
+- Implement proper code review for external submissions
+- Credit external contributors appropriately
+- Support a welcoming community for contributors
+
+## Open Source Components
+- Prioritize open-source UI components for reuse by others
+- Create reusable integrations for authentication systems
+- Develop open components for X-Road/Straumurinn data transfer layer
+- Share libraries that may benefit other organizations
+
+## Open-Source License Compliance
+- Verify all dependencies have compatible open-source licenses
+- Document all third-party licenses
+- Maintain license compliance in derivative works
+- Avoid restrictive licenses that limit reuse
+
+## Community Engagement
+- Engage with the open-source community
+- Share knowledge about our open-source initiatives
+- Publicize open-source components to relevant communities
+- Foster a collaborative ecosystem
+

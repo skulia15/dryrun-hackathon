@@ -1,0 +1,5 @@
+export type { GradesClientModule } from './lib/gradeClient.module'
+export type { GradeClientConfig } from './lib/gradeClient.config'
+export type { GradeClientService } from './lib/gradeClient.service'
+export type { StudentAssessmentsDto } from './lib/dto/familyAssessments.dto'
+export type { StudentAssessmentViewModel } from '../gen/fetch/models/StudentAssessmentViewModel'

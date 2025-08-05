@@ -1,0 +1,7 @@
+export type { StudentTranscriptApi as HolarApi } from './gen/fetch'
+export type { StudentTrackInstitution as HolarStudentTrackInstitution } from './gen/fetch'
+export type { StudentTrack as HolarStudentTrack } from './gen/fetch'
+export type { NemandiGetLocaleEnum as HolarLocale } from './gen/fetch'
+export type { NemandiFerillFerillFileTranscriptGetLocaleEnum as HolarTranscriptLocale } from './gen/fetch'
+export type { NemandiFerillFerillGetLocaleEnum as HolarFerillLocale } from './gen/fetch'
+export * from './holarUniversityCareerClient.config'

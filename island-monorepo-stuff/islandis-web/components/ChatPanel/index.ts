@@ -1,0 +1,5 @@
+export type { BoostChatPanel } from './BoostChatPanel'
+export type { boostChatPanelEndpoints } from './BoostChatPanel/config'
+export type { LiveChatIncChatPanel } from './LiveChatIncChatPanel'
+export type { WatsonChatPanel } from './WatsonChatPanel'
+export * from './types'

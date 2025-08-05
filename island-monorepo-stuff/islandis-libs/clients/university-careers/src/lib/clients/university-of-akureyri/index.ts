@@ -1,0 +1,7 @@
+export type { StudentTranscriptApi as UnakApi } from './gen/fetch'
+export type { StudentTrackInstitution as UnakStudentTrackInstitution } from './gen/fetch'
+export type { StudentTrack as UnakStudentTrack } from './gen/fetch'
+export type { NemandiGetLocaleEnum as UnakLocale } from './gen/fetch'
+export type { NemandiFerillFerillFileTranscriptGetLocaleEnum as UnakTranscriptLocale } from './gen/fetch'
+export type { NemandiFerillFerillGetLocaleEnum as UnakFerillLocale } from './gen/fetch'
+export * from './universityOfAkureyriCareerClient.config'

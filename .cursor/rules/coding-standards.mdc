@@ -1,0 +1,172 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# TypeScript/JavaScript Coding Standards
+
+## 1. Code Style
+
+### 1.1 Formatting
+- Use Prettier for automatic formatting
+- Indent using 2 spaces
+- Maximum line length: 100 characters
+- Always use semicolons
+- Use single quotes for strings
+- Add trailing commas in multi-line objects/arrays
+
+### 1.2 File Organization
+- One component/class per file
+- Group imports by:
+  1. External libraries
+  2. Internal shared modules
+  3. Local components/functions
+- Export at declaration for public items
+- Place interfaces and types at top of file
+
+### 1.3 Naming Conventions
+- Use **camelCase** for:
+  - Variables, functions, methods, properties, parameters
+  - Filenames for non-component files (`utils.ts`, `apiClient.ts`)
+- Use **PascalCase** for:
+  - Classes, interfaces, types, enums, type aliases
+  - React components and their filenames (`UserProfile.tsx`)
+- Use **UPPER_SNAKE_CASE** for:
+  - Constants
+  - Enum values
+- Use **kebab-case** for:
+  - URLs
+  - CSS class names
+
+## 2. TypeScript Usage
+
+### 2.1 Type Safety
+- Enable strict TypeScript checks
+- Avoid `any` type - use `unknown` when type is uncertain
+- Use specific return types on functions instead of inference
+- Define explicit interfaces for objects
+- Use generics for reusable components and functions
+
+```typescript
+// Bad
+const getData = async () => {
+  const response = await fetch('/api/data');
+  return await response.json();
+};
+
+// Good
+interface DataItem {
+  id: string;
+  name: string;
+  value: number;
+}
+
+const getData = async (): Promise<DataItem[]> => {
+  const response = await fetch('/api/data');
+  return await response.json() as DataItem[];
+};
+```
+
+### 2.2 Type Definitions
+- Define shared types in dedicated files
+- Use interfaces for objects that can be implemented or extended
+- Use type aliases for union types, mapped types, or utility types
+- Prefer readonly properties for immutable data
+- Use optional properties (?) over undefined union types
+
+```typescript
+// Prefer this:
+interface User {
+  id: string;
+  name: string;
+  email?: string;
+}
+
+// Over this:
+interface User {
+  id: string;
+  name: string;
+  email: string | undefined;
+}
+```
+
+## 3. React Best Practices
+
+### 3.1 Component Structure
+- Use functional components with hooks
+- Organize component code in this order:
+  1. State declarations
+  2. Effects
+  3. Event handlers/callbacks
+  4. Helper functions
+  5. Render logic
+- Extract complex logic into custom hooks
+- Split large components into smaller ones
+
+```tsx
+// Sample component structure
+const UserProfile = ({ userId }: UserProfileProps): JSX.Element => {
+  // 1. State declarations
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  
+  // 2. Effects
+  useEffect(() => {
+    const fetchUser = async () => {
+      setIsLoading(true);
+      try {
+        const data = await getUser(userId);
+        setUser(data);
+      } catch (error) {
+        console.error('Failed to fetch user', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchUser();
+  }, [userId]);
+  
+  // 3. Event handlers
+  const handleProfileUpdate = () => {
+    // Update logic
+  };
+  
+  // 4. Helper functions
+  const formatUserName = () => {
+    return user ? `${user.firstName} ${user.lastName}` : '';
+  };
+  
+  // 5. Render logic
+  if (isLoading) return <Loading />;
+  if (!user) return <NotFound />;
+  
+  return (
+    <div className="user-profile">
+      <h1>{formatUserName()}</h1>
+      {/* Rest of component */}
+    </div>
+  );
+};
+```
+
+### 3.2 Props and State
+- Use TypeScript interfaces for component props
+- Destructure props in component parameter
+- Use default prop values in destructuring
+- Prefer controlled components with explicit state
+
+## 4. Test Standards
+
+### 4.1 Unit Testing
+- Write tests with Jest
+- Test component rendering with React Testing Library
+- Focus on behavior, not implementation details
+- Use data-testid attributes for test selection
+- Mock external dependencies
+
+### 4.2 Test Structure
+- Use descriptive test names
+- Group related tests in describe blocks
+- Follow the Arrange-Act-Assert pattern
+- Test both success and error cases

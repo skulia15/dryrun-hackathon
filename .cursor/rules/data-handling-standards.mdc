@@ -1,0 +1,220 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Data Handling Standards
+
+## 1. Data Format and Encoding
+
+### 1.1 Text Encoding
+- All APIs MUST represent text in UTF-8 encoding (RFC3629)
+- Ensure proper encoding handling in all data processing
+
+### 1.2 JSON Formatting
+- JSON text MUST be encoded using UTF-8 as per RFC8259
+- JSON can only represent four primitive types: strings, numbers, booleans, and null
+- JSON can also represent two structured types: objects and arrays
+- Complex concepts like Date and Time must be represented using these basic types
+- Follow proper JSON serialization for all API responses
+
+### 1.3 Icelandic National Identifier
+- Icelandic individuals are identified by a national identifier called "kennitala"
+- Always use the name `nationalId` when referring to this identifier in code, URIs, requests, or responses
+- Always store and transmit the value in the format `##########` (10 digits without hyphen)
+- User interfaces may display the value in the format `######-####` for readability
+
+### 1.4 Language and Currency Standards
+- Use ISO-639-1 (two letter codes) for specifying languages
+- Use ISO-4217 standard for specifying currency codes
+- Represent amounts using the format `[0-9]+(.[0-9]+)?`
+- Always separate amount and currency into different fields
+- Example amount: `1250.23`
+
+### 1.5 Date and Time Formatting
+- Represent date and time values as strings following RFC3339 (profile of ISO 8601)
+- Use the format `yyyy-MM-ddThh:mm:ss.sssZ` where:
+  - `yyyy`: year (four digits)
+  - `MM`: month (two digits, 01-12)
+  - `dd`: day (two digits, 01-31)
+  - `hh`: hour (two digits, 00-23)
+  - `mm`: minute (two digits, 00-59)
+  - `ss`: second (two digits, 00-59)
+  - `sss`: fraction of a second (one or more digits)
+  - `Z`: UTC time zone offset (Z for UTC, or ±hh:mm)
+- Icelandic local time can be represented with Z (UTC +00:00)
+- Examples:
+  - `1985-04-12T23:20:50.52Z`: 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC
+  - `1996-12-19T16:39:57-08:00`: 39 minutes and 57 seconds after the 16th hour of December 19th, 1996 with an offset of -08:00 from UTC
+
+### 1.6 Timestamp Metadata
+- All returned data MUST contain the field `createdTimestamp`
+- The `createdTimestamp` value should be the date and time when the data was created
+- This is essential for caching rules and determining when data should be considered obsolete
+- Follow the same date/time format as specified above
+
+## 2. Data Transfer Objects (DTOs)
+
+### 2.1 General DTO Guidelines
+- Data Transfer Objects (DTOs) are used to wrap resource definitions in request/response objects
+- DTOs should include metadata and additional information beyond just the core data
+- Follow consistent naming conventions for all DTOs
+- Create separate DTOs for requests and responses when they differ in structure
+
+### 2.2 Response Structure
+- Always return a JSON object, not an array, as the top-level data structure
+- This approach supports future extensibility of the API
+- Wrapper objects allow for adding pagination, metadata, and status information
+- Name the property containing the data array descriptively (e.g., `users`, `items`, `results`)
+
+### 2.3 Response Examples
+
+#### Incorrect Response Structure (Avoid)
+```json
+[
+  { "id": "1", "name": "Einar" },
+  { "id": "2", "name": "Erlendur" },
+  { "id": "3", "name": "Valdimar" }
+]
+```
+
+#### Correct Response Structure (Use)
+```json
+{
+  "users": [
+    { "id": "1001", "name": "Einar" },
+    { "id": "1002", "name": "Erlendur" },
+    { "id": "1003", "name": "Valdimar" }
+  ]
+}
+```
+
+### 2.4 Extensibility Benefits
+- Supports adding pagination metadata (e.g., `totalCount`, `nextPage`)
+- Allows for status information (e.g., `success`, `error`)
+- Enables version information to be included
+- Provides space for request-specific metadata
+
+### 2.5 Common Extensions
+- Pagination: `{ "users": [...], "totalCount": 243, "page": 1, "pageSize": 20, "totalPages": 13 }`
+- Status: `{ "users": [...], "status": "success", "requestId": "abc-123" }`
+- Timestamps: `{ "users": [...], "timestamp": "2023-05-10T12:34:56Z" }`
+
+### 2.6 Type Safety
+- Define TypeScript interfaces for all DTOs
+- Use generics for common response patterns: `Response<T>`
+- Consider using code generation tools to ensure consistency
+
+### 2.7 Validation
+- Validate DTOs against their defined schema
+- Provide clear error messages for validation failures
+- Consider using class-validator or similar tools for validation
+
+## 3. Pagination
+
+### 3.1 General Requirements
+- All services must support pagination from the beginning, even for small datasets
+- Adding pagination later would introduce breaking changes to service interfaces
+- Use cursor-based pagination rather than offset-based pagination
+- Cursor pagination prevents missing or duplicate data problems that offset methods have
+
+### 3.2 Cursor Pagination
+- Return a cursor in the response as a pointer to a specific item in the dataset
+- Base cursors on unique sequential field(s)
+- Encode cursors as Base64 strings
+
+### 3.3 Paginated Response Structure
+```typescript
+interface GetResponse {
+  data: T[]            // Array of items (can have domain-specific name)
+  pageInfo: {
+    hasPreviousPage?: boolean  // Whether there are more items before
+    hasNextPage: boolean       // Whether there are more items after
+    startCursor?: string       // Base64 encoded cursor to the first item
+    endCursor: string          // Base64 encoded cursor to the last item
+  }
+  totalCount: number   // Total number of items available on the server
+}
+```
+
+#### Example Paginated Response
+```json
+{
+  "users":[
+    { "id": "1001", "name": "Einar"},
+    { "id": "1002", "name": "Erlendur"},
+    { "id": "1003", "name": "Valdimar"}
+  ],
+  "pageInfo": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "startCursor": "aWQ6MTAwMQ==",
+    "endCursor": "aWQ6MTAwMw=="
+  },
+  "totalCount": 25
+}
+```
+
+### 3.4 PageInfo Object
+```typescript
+interface PageInfo {
+  hasPreviousPage?: boolean  // Optional but should be provided
+  hasNextPage: boolean       // Required
+  startCursor?: string       // Optional but should be provided
+  endCursor: string          // Required
+}
+```
+
+- `hasPreviousPage` and `hasNextPage`: Boolean flags indicating if more items exist
+- `startCursor` and `endCursor`: Base64 encoded strings pointing to items
+
+### 3.5 Pagination Query Parameters
+Services must support these query parameters for pagination:
+
+- `limit`: Controls the number of results in a request
+  - Server should define a default value
+  - Example: `?limit=10`
+
+- `before`: Used to get the previous page
+  - Value should be the `startCursor` from previous response
+  - Example: `?before=aWQ6MTAwMQ==&limit=10`
+
+- `after`: Used to get the next page
+  - Value should be the `endCursor` from previous response
+  - Example: `?after=aWQ6MTAwMw==&limit=10`
+
+Note: Client should send either `before` OR `after` in a single request, not both.
+
+### 3.6 Implementation Resources
+- The Island.is monorepo provides a library with:
+  - DTO objects for PageInfo
+  - Pagination query objects
+  - Extensions for paginated Sequelize queries
+- Use this library when implementing pagination in your services
+
+## 4. Data Validation and Quality
+
+### 4.1 Validation Requirements
+- Validate all data against these standards before processing
+- Reject malformed data with appropriate error messages
+- Ensure data transformations maintain compliance with these standards
+
+### 4.2 Validation Strategies
+- Validate data at API boundaries (incoming requests and outgoing responses)
+- Implement validation logic in DTOs when possible
+- Use schema validation tools appropriate for your technology stack
+- Prefer server-side validation over client-side validation
+
+### 4.3 Common Validation Rules
+- Strings: Check length, format, and allowed characters
+- Numbers: Verify range, precision, and scale
+- Dates: Ensure proper formatting and reasonable values
+- IDs: Validate format and existence if applicable
+- Objects: Check for required fields and proper structure
+
+### 4.4 Error Reporting
+- Provide detailed error messages for validation failures
+- Include the field name, expected format, and actual value when appropriate
+- Group related validation errors together in the response
+- Use consistent error formats across all APIs
+

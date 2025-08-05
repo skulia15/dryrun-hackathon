@@ -1,0 +1,60 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Monorepo Guidelines
+
+## Repository Structure
+- All code should be submitted to the central GitHub monorepo
+- Follow established directory structure for projects
+- Organize code by domain and functionality
+- Maintain clear boundaries between different services
+
+## NX Workspace
+- We use NX to manage the monorepo structure
+- One set of NodeJS modules used by all code
+- Changes in shared modules affect potentially multiple services
+- Use NX workspace commands for development workflows
+
+## Benefits of Monorepo
+- Reduces barriers for code reuse at all levels
+- Increases cooperation and consistency between projects
+- Prevents code rot and outdated dependencies
+- Supports organization-wide improvements in developer experience
+
+## Shared Components
+- Extract common functionality into shared libraries
+- Place reusable UI components in designated shared directories
+- Document shared components thoroughly
+- Maintain backward compatibility for shared code
+
+## Dependency Management
+- Use consistent dependency versions across projects
+- Centrally manage common dependencies
+- Avoid duplicate dependencies with conflicting versions
+- Update dependencies in coordinated efforts
+
+## Build and Test
+- Use NX to implement efficient build system for the monorepo
+- Set up appropriate caching for faster builds
+- Configure test running for affected projects
+- Maintain CI/CD pipelines optimized for monorepo structure
+
+## Code Review Process
+- Follow established code review guidelines for the monorepo
+- Consider impacts on other projects within the monorepo
+- Involve stakeholders from affected areas
+- Ensure shared code maintains high quality standards
+
+## Versioning
+- Establish clear versioning strategy for components
+- Document breaking changes thoroughly
+- Maintain changelogs
+- Coordinate releases of interdependent components
+
+## Scaffolding
+- Use NX generators for code scaffolding
+- Follow established patterns when creating new applications or libraries
+- Maintain consistency with existing code structure
+

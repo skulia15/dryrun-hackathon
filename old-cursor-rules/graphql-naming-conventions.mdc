@@ -1,0 +1,164 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# GraphQL Naming Conventions
+
+## Case Styles
+
+- **Field names**: Use `camelCase`
+  - Aligns with JavaScript, Java, Kotlin, and Swift conventions
+  - Examples: `dogName`, `ownerAddress`, `isActive`
+
+- **Type names**: Use `PascalCase`
+  - Matches class definition conventions in common languages
+  - Examples: `Dog`, `Person`, `QueryResponse`
+
+- **Enum names**: Use `PascalCase`
+  - Examples: `Animal`, `UserRole`, `PetType`
+
+- **Enum values**: Use `ALL_CAPS`
+  - Similar to constants in most languages
+  - Examples: `DOG`, `CAT`, `ADMIN_ROLE`
+
+## Input Objects
+
+- Use a single, required, unique input object type as an argument
+  - Makes execution easier on the client
+  - Allows for future extensibility without breaking changes
+  - Name input objects with a descriptive suffix like `Input`
+
+```graphql
+query DogQuery {
+  dog(input: DogQueryInput!) {
+    id
+  }
+}
+
+mutation PetDogMutation {
+  petDog(input: PetDogInput!) {
+    id
+  }
+}
+```
+
+## Query Naming
+
+- Name queries to match the shape of the expected result
+- The query structure should mirror the response structure
+
+```graphql
+query {
+  dog {
+    id
+  }
+}
+```
+
+Will result in:
+
+```json
+{
+  "data": {
+    "dog": {
+      "id": "123"
+    }
+  }
+}
+```
+
+- Enable nested field selection for related objects
+
+```graphql
+query {
+  dog {
+    id
+    owner {
+      id
+    }
+  }
+}
+```
+
+## Pagination
+
+- For lists, use plural names in the schema
+- Follow a simplified version of Relay's connection pattern
+
+```graphql
+query {
+  dog {
+    id
+    owners(first: 10, after: $endCursor) {
+      count
+      items {
+        id
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+```
+
+## Mutation Naming
+
+- Make mutations as specific as possible
+- Represent semantic actions that might be taken by the user
+- Name mutations with verb first, then the object (noun) if applicable
+  - Prefer `createAnimal` over `animalCreate`
+
+```graphql
+mutation {
+  createAnimal(input: CreateAnimalInput!) {
+    id
+  }
+}
+```
+
+## Examples
+
+### Type Definition
+
+```graphql
+type Dog {
+  id: String!
+  name: String!
+  breed: String
+  owner: Person
+}
+
+enum Animal {
+  DOG
+  CAT
+  BIRD
+}
+```
+
+### Query
+
+```graphql
+query DogQuery {
+  dog(input: DogQueryInput!) {
+    id
+    name
+    breed
+  }
+}
+```
+
+### Mutation
+
+```graphql
+mutation UpdateDogMutation {
+  updateDog(input: UpdateDogInput!) {
+    id
+    name
+    breed
+  }
+}
+```
+

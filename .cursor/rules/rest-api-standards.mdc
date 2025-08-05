@@ -1,0 +1,330 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# REST API Standards
+
+## 1. Resource-Oriented Design Principles
+
+### 1.1 Core Principles
+
+- Focus on resources (data) as the central element of API design
+- Build APIs around resources and their representations
+- Use standard web technologies (HTTP, URI) according to their design principles
+- Prioritize simple, coherent interfaces that are easy to use and maintain
+- Emphasize resources (data model) over methods (functionality)
+- A typical resource-oriented API exposes many resources with few methods
+- Always associate methods with a resource - never define a method without a resource
+
+### 1.2 Resource-Oriented Architecture (ROA)
+
+#### Four Key Concepts
+
+1. **Resources**: The core data entities exposed by the API
+2. **Names (URIs)**: Unique identifiers for resources
+3. **Representations**: Format of the resource data (JSON, XML, etc.)
+4. **Links**: Connections between resources
+
+#### Four Properties
+
+1. **Addressability**: Every resource must have a unique URI
+2. **Statelessness**: Requests should contain all information needed
+3. **Connectedness**: Resources should link to related resources
+4. **Uniform Interface**: Use standard HTTP methods consistently
+
+### 1.3 Design Process
+
+1. Determine resource types the API will provide
+2. Identify relationships between resources
+3. Design resource naming schemes based on types and relationships
+4. Define resource schemas
+5. Attach appropriate methods to resources (using standard HTTP verbs)
+
+### 1.4 Resource Hierarchy
+
+- **Resource**: Has state and zero or more sub-resources
+- **Collection**: Contains a list of resources of the same type
+
+```
+my-service.island.is/v1/users                 (Collection)
+my-service.island.is/v1/users/123             (Resource)
+my-service.island.is/v1/users/123/photos      (Collection)
+my-service.island.is/v1/users/123/photos/456  (Resource)
+```
+
+## 2. API Methods and HTTP Verbs
+
+### 2.1 Standard Methods (CRUD)
+
+Most API services should support these five standard operations:
+
+| Method  | Operation                   | Resource Type        | HTTP Verb  |
+|---------|-----------------------------|----------------------|------------|
+| LIST    | Lists resources in collection | Collection         | GET        |
+| GET     | Retrieves a single resource | Single Resource      | GET        |
+| CREATE  | Creates a new resource      | Collection           | POST       |
+| UPDATE  | Updates an existing resource | Single Resource     | PUT/PATCH  |
+| DELETE  | Removes a resource          | Single Resource      | DELETE     |
+
+#### Standard Method Examples
+
+```
+GET    /v1/users                    # LIST - Get all users
+GET    /v1/users/:userId            # GET - Get a specific user
+POST   /v1/users                    # CREATE - Create a new user
+PUT    /v1/users/:userId            # UPDATE - Update a user
+DELETE /v1/users/:userId            # DELETE - Delete a user
+
+GET    /v1/users/:userId/photos     # LIST - Get all photos for a user
+GET    /v1/users/:userId/photos/:photoId  # GET - Get a specific photo
+POST   /v1/users/:userId/photos     # CREATE - Add a photo for a user
+PUT    /v1/users/:userId/photos/:photoId  # UPDATE - Update a photo
+DELETE /v1/users/:userId/photos/:photoId  # DELETE - Delete a photo
+```
+
+### 2.2 Custom Methods (RPC)
+
+- Use custom methods for actions that don't map to standard methods
+- Prefer standard methods over custom methods when possible
+- Implement custom methods using POST with the action verb as a sub-resource
+- Custom methods may apply to either collections or single resources
+
+#### Single Resource Custom Methods
+
+```
+POST   /v1/messages/:messageId/archive    # Archive a specific message
+POST   /v1/messages/:messageId/unarchive  # Unarchive a specific message
+```
+
+#### Collection Custom Methods
+
+```
+POST   /v1/messages/archive    # Batch archive multiple messages
+POST   /v1/messages/unarchive  # Batch unarchive multiple messages
+```
+
+Note: For batch operations, include a list of resource IDs in the request body.
+
+### 2.3 HTTP Verb Mapping
+
+| Method  | HTTP Verb      | Notes                                      |
+|---------|----------------|-------------------------------------------|
+| LIST    | GET            | Always operates on a resource collection   |
+| GET     | GET            | Always operates on a single resource       |
+| CREATE  | POST           | Always operates on a resource collection   |
+| UPDATE  | PUT or PATCH   | PUT for full updates, PATCH for partial    |
+| DELETE  | DELETE         | Always operates on a single resource       |
+| Custom  | POST (usually) | Action verb as sub-resource                |
+
+## 3. Resource Naming and URL Structure
+
+### 3.1 Resource Naming Conventions
+
+- **Resource Name Components**:
+  - API service name
+  - Resource type (Collection ID)
+  - Resource identifier (Resource ID)
+  - Parent resource name (if applicable)
+
+- **Collection IDs**:
+  - Must be plural form of the resource noun
+  - Example: `users`, `photos`, `documents`
+
+- **Resource IDs**:
+  - Typically assigned by the API service
+  - Should be immutable
+  - May accept custom IDs from clients if appropriate
+
+### 3.2 URL Path Structure
+
+- Use plural nouns for resource collections (e.g., `/users`, `/photos`)
+- Include resource IDs for single resource operations (e.g., `/users/:userId`)
+- For nested resources, include the parent resource ID (e.g., `/users/:userId/photos`)
+- Use lowercase paths with hyphens for multi-word resources (e.g., `/user-profiles`)
+- Include API version in the path (e.g., `/v1/users`)
+- Do not end a path with a trailing forward slash (/)
+- Do not use underscores (_) as they can be partially hidden in some browsers
+
+### 3.3 Examples of Valid Resource Names
+
+```
+my-service.island.is/v1/users/1               # User resource
+my-service.island.is/v1/users/1/photos/1      # Photo resource belonging to user
+```
+
+## 4. Request Parameters
+
+### 4.1 Query Parameters
+
+#### Arrays in Query Parameters
+- When passing arrays, use repeated query parameters with the same name
+- Do not use comma-separated values or special formats
+- Each array element should be a separate parameter instance
+
+**Example:**
+```
+https://api.example.com/v1/users?ids=1&ids=2&ids=3
+```
+
+#### Query Parameter Naming
+- Use camelCase for query parameter names
+
+### 4.2 Sensitive Data in Query Parameters
+- Do not include sensitive data in the URL as regular query parameters
+- Use HTTP request headers to pass sensitive data
+- Prefix header names with `X-Query-` followed by the parameter name
+- Use kebab-case for header names (e.g., `X-Query-National-Id`)
+
+**Instead of:**
+```
+https://api.example.com/v1/users?nationalId=1234567890
+```
+
+**Do:**
+```
+https://api.example.com/v1/users
+
+// Headers section
+X-Query-National-Id: 1234567890
+```
+
+### 4.3 Path Parameters
+
+#### General Path Parameter Guidelines
+- Use descriptive names for path parameters
+- Prefer non-sensitive IDs (like GUIDs) as resource identifiers
+- Follow resource-oriented design principles for URL structure
+
+#### Sensitive Data in Path Parameters
+- Do not include sensitive identifiers in URL paths
+- Use placeholder in the URL path instead of sensitive values
+- Prefix placeholders with a dot (.) followed by the parameter name
+- Pass actual values in HTTP headers
+- Prefix header names with `X-Param-` followed by the parameter name
+- Use kebab-case for placeholders and PascalCase for header names
+
+**Instead of:**
+```
+https://api.example.com/v1/users/1234567890
+```
+
+**Do:**
+```
+https://api.example.com/v1/users/.national-id
+
+// Headers section
+X-Param-National-Id: 1234567890
+```
+
+## 5. Response Standards
+
+### 5.1 Content Type
+
+REST APIs should use appropriate content types in responses. JSON is preferred by default, but multiple content types can be supported.
+
+#### Common Content Types
+
+| Content Type | Description |
+|-------------|-------------|
+| `application/json` | **Default**. Content type for a JSON response body. |
+| `application/problem+json` | Content type for the Problem JSON error object for 4xx and 5xx status codes. |
+| `application/xml` | Content type for an XML response body. Used when XML is unreadable by casual users. |
+| `text/xml` | Content type for an XML response body. Used when XML is readable by casual users. |
+
+- Clients can specify the desired content type using the `Accept` header
+- For detailed error responses, use application-defined errors in an error object within the response body
+
+### 5.2 HTTP Status Codes
+
+REST APIs should use appropriate HTTP status codes to clearly indicate the result of request processing.
+
+#### General Status Codes
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 401 | Unauthorized | When client fails to authenticate |
+| 403 | Forbidden | When client is authenticated but lacks necessary permissions |
+| 404 | Not Found | When the static path of the request does not exist on the server |
+| 500 | Server Error | When the server encounters unexpected errors (include an errors object when possible) |
+
+#### Method-Specific Status Codes
+
+##### GET (Retrieving resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | On successful retrieval. Return even if collection is empty or user lacks permission (return empty array) |
+| 204 | No Content | When a single requested resource doesn't exist or user lacks permission to access it |
+
+Note: When a parent resource of a sub-resource collection is not found or user lacks sufficient permissions, return 204.
+
+##### POST (Creating resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 201 | Created | When resource is successfully created. Include created resource in response body |
+| 202 | Accepted | When request is accepted for processing but may not be completed yet |
+| 303 | See Other | When resource already exists. Include `Location` header with URI of existing resource |
+| 400 | Bad Request | When request is invalid (resource exists or contains invalid fields) |
+
+##### PUT (Updating resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is successfully updated. Include updated resource in response body |
+| 204 | No Content | When resource is not found or user lacks permission to update it |
+| 400 | Bad Request | When request is invalid (resource contains invalid fields) |
+
+##### PATCH (Partial updates)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is successfully updated. Include updated resource in response body |
+| 204 | No Content | When resource is not found or user lacks permission to update it |
+| 400 | Bad Request | When request is invalid (resource contains invalid fields) |
+
+##### DELETE (Removing resources)
+
+| Code | Description | Usage |
+|------|-------------|-------|
+| 200 | OK | When resource is deleted and response needs to include content |
+| 204 | No Content | When resource is deleted, doesn't exist, or user lacks permission to delete it (and no content in response) |
+
+#### Status Code Matrix
+
+| Code | Meaning | GET | POST | PUT | PATCH | DELETE |
+|------|---------|-----|------|-----|-------|--------|
+| 200 | OK | X | | X | X | X |
+| 201 | Created | | X | | | |
+| 202 | Accepted | | X | | | |
+| 204 | No Content | X | | X | X | X |
+| 303 | See Other | | X | | | |
+| 400 | Bad Request | | X | X | X | |
+| 401 | Unauthorized | X | X | X | X | X |
+| 403 | Forbidden | X | X | X | X | X |
+| 404 | Not Found | X | X | X | X | X |
+| 500 | Server error | X | X | X | X | X |
+
+## 6. Security Considerations
+
+- Treat all personal identifiers (national IDs, etc.) as sensitive data
+- Remember that URLs might be logged in various systems
+- URLs may be stored in browser history
+- Consider the impact of caching when designing APIs with sensitive data
+- Always use HTTPS for all API requests
+
+## 7. Best Practices
+
+- Design resource hierarchies to reflect natural relationships
+- Keep URIs clean and intuitive
+- Use proper HTTP methods for operations on resources
+- Return appropriate HTTP status codes
+- Include links to related resources when applicable
+- Maintain consistency in naming and structure
+- Document all header-based parameters in API specifications
+- Ensure error handling accounts for missing or malformed headers
+- Validate and sanitize all parameter values, whether in URL or headers
+- Consider backward compatibility when changing parameter handling
+
+

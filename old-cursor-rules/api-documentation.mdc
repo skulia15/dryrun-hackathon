@@ -1,0 +1,89 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# API Documentation Standards
+
+## General Requirements
+- API documentation should target developers who will consume the API
+- Good documentation significantly reduces implementation time for API consumers
+- API providers are responsible for keeping documentation up-to-date
+- Use automatic generation tools that produce documentation during build time
+- Documentation should live bundled with the code for easier maintenance
+
+## OpenAPI Specification Requirements
+- All REST services must provide an OpenAPI 3.0 service description
+- Required for registration in the API Catalogue
+- Must include the following fields in the `info` section:
+  - `description`: Short but proper description of the API
+  - `version`: API version following semantic versioning specification
+  - `title`: Descriptive name of the API
+  - `contact`: Information on who to contact about issues
+    - `name`: Person or department name
+    - `url`: (Optional) URL with contact information
+    - `email`: Fully qualified email address
+  - `x-category`: Type of data the service works with
+    - Possible values: open, official, personal, health, financial
+  - `x-pricing`: Cost of using the service
+    - Possible values: free, paid
+  - `x-links`: Links regarding the service
+    - `responsibleParty`: URL with information about the service owner
+    - `documentation`: (Optional) URL to API documentation page
+    - `bugReport`: (Optional) URL to report bugs
+    - `featureRequest`: (Optional) URL to request new features
+
+## OpenAPI Content Requirements
+- Use Example Objects to show sample parameters, requests, and responses
+- Document all expected HTTP status codes (success and errors)
+- Describe all content types with Media Type Objects
+- Order Parameter Objects to list required parameters before optional ones
+- Document authentication using Security Requirement or Security Scheme Objects
+- Include description fields for all operations, parameters, and schema fields
+
+## Error Handling Documentation
+- Provide information on expected HTTP status codes
+- Document application-defined errors
+- Explain how errors are presented to clients
+- Include standard error response structures
+
+## Implementation Guidelines
+- For .NET Core applications, consider using NSwag
+- Configure services to automatically generate OpenAPI documentation
+- Include extension data for API catalogue filtering
+- Provide server URLs for different environments
+
+## Example Configuration
+```csharp
+services.AddOpenApiDocument(config =>
+{
+    config.PostProcess = document =>
+    {
+        document.Info.Version = "v1";
+        document.Info.Title = "Service Name";
+        document.Info.Description = "Description of what the service does.";
+        document.Info.Contact = new OpenApiContact { 
+            Name = "Team Name", 
+            Email = "team@example.com", 
+            Url = "https://example.com/team" 
+        };
+
+        document.Info.ExtensionData = new Dictionary<string, object>();
+        document.Info.ExtensionData.Add("x-category", new[] { "personal", "official" });
+        document.Info.ExtensionData.Add("x-pricing", new[] { "free" });
+        document.Info.ExtensionData.Add("x-links", new Dictionary<string, string>()
+        {
+            { "documentation", "https://docs.example.com" },
+            { "responsibleParty", "https://example.com/about" },
+            { "bugReport", "https://github.com/organization/repo/issues/new" },
+            { "featureRequest", "https://github.com/organization/repo/issues/new" }
+        });
+    };
+});
+```
+
+## User Feedback
+- Provide mechanisms for users to comment on documentation
+- Use feedback to identify concepts needing further explanation
+- Utilize the `x-links` field to include paths for consumer feedback
+

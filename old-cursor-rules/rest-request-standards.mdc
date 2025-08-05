@@ -1,0 +1,79 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# REST Request Standards
+
+## Query Parameters
+
+### Arrays in Query Parameters
+- When passing arrays, use repeated query parameters with the same name
+- Do not use comma-separated values or special formats
+- Each array element should be a separate parameter instance
+
+**Example:**
+```
+https://api.example.com/v1/users?ids=1&ids=2&ids=3
+```
+
+### Sensitive Data in Query Parameters
+- Do not include sensitive data in the URL as regular query parameters
+- Use HTTP request headers to pass sensitive data
+- Prefix header names with `X-Query-` followed by the parameter name
+- Use kebab-case for header names (e.g., `X-Query-National-Id`)
+
+**Instead of:**
+```
+https://api.example.com/v1/users?nationalId=1234567890
+```
+
+**Do:**
+```
+https://api.example.com/v1/users
+
+// Headers section
+X-Query-National-Id: 1234567890
+```
+
+## Path Parameters
+
+### General Path Parameter Guidelines
+- Use descriptive names for path parameters
+- Prefer non-sensitive IDs (like GUIDs) as resource identifiers
+- Follow resource-oriented design principles for URL structure
+
+### Sensitive Data in Path Parameters
+- Do not include sensitive identifiers in URL paths
+- Use placeholder in the URL path instead of sensitive values
+- Prefix placeholders with a dot (.) followed by the parameter name
+- Pass actual values in HTTP headers
+- Prefix header names with `X-Param-` followed by the parameter name
+- Use kebab-case for placeholders and PascalCase for header names
+
+**Instead of:**
+```
+https://api.example.com/v1/users/1234567890
+```
+
+**Do:**
+```
+https://api.example.com/v1/users/.national-id
+
+// Headers section
+X-Param-National-Id: 1234567890
+```
+
+## Security Considerations
+- Treat all personal identifiers (national IDs, etc.) as sensitive data
+- Remember that URLs might be logged in various systems
+- URLs may be stored in browser history
+- Consider the impact of caching when designing APIs with sensitive data
+- Always use HTTPS for all API requests
+
+## Implementation Guidelines
+- Document all header-based parameters in API specifications
+- Ensure error handling accounts for missing or malformed headers
+- Validate and sanitize all parameter values, whether in URL or headers
+- Consider backward compatibility when changing parameter handling
+

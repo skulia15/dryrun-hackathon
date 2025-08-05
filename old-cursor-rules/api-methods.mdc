@@ -1,0 +1,85 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# API Method Standards
+
+## Resource-Oriented Design
+
+- Emphasize resources (data model) over methods (functionality)
+- A typical resource-oriented API exposes many resources with few methods
+- Always associate methods with a resource - never define a method without a resource
+
+## Standard Methods (CRUD)
+
+Most API services should support these five standard operations:
+
+| Method  | Operation                   | Resource Type        | HTTP Verb  |
+|---------|-----------------------------|----------------------|------------|
+| LIST    | Lists resources in collection | Collection         | GET        |
+| GET     | Retrieves a single resource | Single Resource      | GET        |
+| CREATE  | Creates a new resource      | Collection           | POST       |
+| UPDATE  | Updates an existing resource | Single Resource     | PUT/PATCH  |
+| DELETE  | Removes a resource          | Single Resource      | DELETE     |
+
+### Standard Method Examples
+
+```
+GET    /v1/users                    # LIST - Get all users
+GET    /v1/users/:userId            # GET - Get a specific user
+POST   /v1/users                    # CREATE - Create a new user
+PUT    /v1/users/:userId            # UPDATE - Update a user
+DELETE /v1/users/:userId            # DELETE - Delete a user
+
+GET    /v1/users/:userId/photos     # LIST - Get all photos for a user
+GET    /v1/users/:userId/photos/:photoId  # GET - Get a specific photo
+POST   /v1/users/:userId/photos     # CREATE - Add a photo for a user
+PUT    /v1/users/:userId/photos/:photoId  # UPDATE - Update a photo
+DELETE /v1/users/:userId/photos/:photoId  # DELETE - Delete a photo
+```
+
+## Custom Methods (RPC)
+
+- Use custom methods for actions that don't map to standard methods
+- Prefer standard methods over custom methods when possible
+- Implement custom methods using POST with the action verb as a sub-resource
+- Custom methods may apply to either collections or single resources
+
+### Custom Method Examples
+
+#### Single Resource Custom Methods
+
+```
+POST   /v1/messages/:messageId/archive    # Archive a specific message
+POST   /v1/messages/:messageId/unarchive  # Unarchive a specific message
+```
+
+#### Collection Custom Methods
+
+```
+POST   /v1/messages/archive    # Batch archive multiple messages
+POST   /v1/messages/unarchive  # Batch unarchive multiple messages
+```
+
+Note: For batch operations, include a list of resource IDs in the request body.
+
+## HTTP Verb Mapping
+
+| Method  | HTTP Verb      | Notes                                      |
+|---------|----------------|-------------------------------------------|
+| LIST    | GET            | Always operates on a resource collection   |
+| GET     | GET            | Always operates on a single resource       |
+| CREATE  | POST           | Always operates on a resource collection   |
+| UPDATE  | PUT or PATCH   | PUT for full updates, PATCH for partial    |
+| DELETE  | DELETE         | Always operates on a single resource       |
+| Custom  | POST (usually) | Action verb as sub-resource                |
+
+## URL Path Structure
+
+- Use plural nouns for resource collections (e.g., `/users`, `/photos`)
+- Include resource IDs for single resource operations (e.g., `/users/:userId`)
+- For nested resources, include the parent resource ID (e.g., `/users/:userId/photos`)
+- Use lowercase paths with hyphens for multi-word resources (e.g., `/user-profiles`)
+- Include API version in the path (e.g., `/v1/users`)
+

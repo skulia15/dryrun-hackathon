@@ -1,0 +1,62 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Data Transfer Object Standards
+
+## General DTO Guidelines
+- Data Transfer Objects (DTOs) are used to wrap resource definitions in request/response objects
+- DTOs should include metadata and additional information beyond just the core data
+- Follow consistent naming conventions for all DTOs
+- Create separate DTOs for requests and responses when they differ in structure
+
+## Response Structure
+- Always return a JSON object, not an array, as the top-level data structure
+- This approach supports future extensibility of the API
+- Wrapper objects allow for adding pagination, metadata, and status information
+- Name the property containing the data array descriptively (e.g., `users`, `items`, `results`)
+
+## Examples
+
+### Incorrect Response Structure (Avoid)
+```json
+[
+  { "id": "1", "name": "Einar" },
+  { "id": "2", "name": "Erlendur" },
+  { "id": "3", "name": "Valdimar" }
+]
+```
+
+### Correct Response Structure (Use)
+```json
+{
+  "users": [
+    { "id": "1001", "name": "Einar" },
+    { "id": "1002", "name": "Erlendur" },
+    { "id": "1003", "name": "Valdimar" }
+  ]
+}
+```
+
+## Extensibility Benefits
+- Supports adding pagination metadata (e.g., `totalCount`, `nextPage`)
+- Allows for status information (e.g., `success`, `error`)
+- Enables version information to be included
+- Provides space for request-specific metadata
+
+## Common Extensions
+- Pagination: `{ "users": [...], "totalCount": 243, "page": 1, "pageSize": 20, "totalPages": 13 }`
+- Status: `{ "users": [...], "status": "success", "requestId": "abc-123" }`
+- Timestamps: `{ "users": [...], "timestamp": "2023-05-10T12:34:56Z" }`
+
+## Type Safety
+- Define TypeScript interfaces for all DTOs
+- Use generics for common response patterns: `Response<T>`
+- Consider using code generation tools to ensure consistency
+
+## Validation
+- Validate DTOs against their defined schema
+- Provide clear error messages for validation failures
+- Consider using class-validator or similar tools for validation
+

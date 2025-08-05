@@ -1,0 +1,11 @@
+query GetTaxReturns {
+  taxReturns {
+    tax_return_id
+    tax_payer_id
+    tax_year
+    status
+    submission_date
+    created_timestamp
+    updated_timestamp
+  }
+}

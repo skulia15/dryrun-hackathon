@@ -1,0 +1,7 @@
+mutation AddResource($title: String!, $description: String!) {
+  addResource(title: $title, description: $description) {
+    id
+    title
+    description
+  }
+}

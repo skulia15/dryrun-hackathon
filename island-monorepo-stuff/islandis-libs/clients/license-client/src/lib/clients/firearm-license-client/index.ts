@@ -1,0 +1,6 @@
+export type { FirearmLicenseClient } from './services/firearmLicenseClient.service'
+export type { FirearmLicenseUpdateClient } from './services/firearmLicenseUpdateClient.service'
+export type { FirearmDigitalLicenseClientConfig } from './firearmLicenseClient.config'
+export type { FirearmClientModule } from './modules/firearmLicenseClient.module'
+export type { FirearmUpdateClientModule } from './modules/firearmLicenseUpdateClient.module'
+export type { FirearmLicenseDto } from './firearmLicenseClient.type'

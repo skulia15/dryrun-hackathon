@@ -1,0 +1,148 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Documentation Standards
+
+## 1. General Documentation Principles
+
+### 1.1 Documentation Requirements
+- Documentation should target the appropriate audience (developers, end-users, etc.)
+- Good documentation significantly reduces implementation time and learning curves
+- Document providers are responsible for keeping content up-to-date
+- Use automatic generation tools when possible
+- Documentation should live bundled with the code for easier maintenance
+- Use consistent formatting and style across all documentation
+- Include version information to track changes
+- Regularly review and update documentation
+- Ensure documentation is accessible to the target audience
+
+### 1.2 Documentation Platforms
+- Use Gitbook for technical documentation
+- Maintain Notion.so for internal documentation and task management
+- Document architecture and design decisions
+- Keep documentation up-to-date with code changes
+
+## 2. API Documentation
+
+### 2.1 OpenAPI Specification Requirements
+- All REST services must provide an OpenAPI 3.0 service description
+- Required for registration in the API Catalogue
+- Must include the following fields in the `info` section:
+  - `description`: Short but proper description of the API
+  - `version`: API version following semantic versioning specification
+  - `title`: Descriptive name of the API
+  - `contact`: Information on who to contact about issues
+    - `name`: Person or department name
+    - `url`: (Optional) URL with contact information
+    - `email`: Fully qualified email address
+  - `x-category`: Type of data the service works with
+    - Possible values: open, official, personal, health, financial
+  - `x-pricing`: Cost of using the service
+    - Possible values: free, paid
+  - `x-links`: Links regarding the service
+    - `responsibleParty`: URL with information about the service owner
+    - `documentation`: (Optional) URL to API documentation page
+    - `bugReport`: (Optional) URL to report bugs
+    - `featureRequest`: (Optional) URL to request new features
+
+### 2.2 OpenAPI Content Requirements
+- Use Example Objects to show sample parameters, requests, and responses
+- Document all expected HTTP status codes (success and errors)
+- Describe all content types with Media Type Objects
+- Order Parameter Objects to list required parameters before optional ones
+- Document authentication using Security Requirement or Security Scheme Objects
+- Include description fields for all operations, parameters, and schema fields
+
+### 2.3 GraphQL API Documentation
+- Document all GraphQL APIs through schemas
+- Provide descriptions for types, fields, queries, and mutations
+- Include examples and use cases for each API operation
+- Keep API documentation synchronized with implementations
+
+### 2.4 Error Handling Documentation
+- Provide information on expected HTTP status codes
+- Document application-defined errors
+- Explain how errors are presented to clients
+- Include standard error response structures
+
+## 3. Implementation Guidelines
+
+### 3.1 REST API Documentation Implementation
+- For .NET Core applications, consider using NSwag
+- Configure services to automatically generate OpenAPI documentation
+- Include extension data for API catalogue filtering
+- Provide server URLs for different environments
+
+### 3.2 Example OpenAPI Configuration
+```csharp
+services.AddOpenApiDocument(config =>
+{
+    config.PostProcess = document =>
+    {
+        document.Info.Version = "v1";
+        document.Info.Title = "Service Name";
+        document.Info.Description = "Description of what the service does.";
+        document.Info.Contact = new OpenApiContact { 
+            Name = "Team Name", 
+            Email = "team@example.com", 
+            Url = "https://example.com/team" 
+        };
+
+        document.Info.ExtensionData = new Dictionary<string, object>();
+        document.Info.ExtensionData.Add("x-category", new[] { "personal", "official" });
+        document.Info.ExtensionData.Add("x-pricing", new[] { "free" });
+        document.Info.ExtensionData.Add("x-links", new Dictionary<string, string>()
+        {
+            { "documentation", "https://docs.example.com" },
+            { "responsibleParty", "https://example.com/about" },
+            { "bugReport", "https://github.com/organization/repo/issues/new" },
+            { "featureRequest", "https://github.com/organization/repo/issues/new" }
+        });
+    };
+});
+```
+
+## 4. Component and Technical Documentation
+
+### 4.1 Component Documentation
+- Document UI components in Storybook
+- Include usage examples and props documentation
+- Demonstrate different states and variations
+- Provide accessibility information for components
+
+### 4.2 Technical Documentation
+- Maintain clear and concise developer documentation
+- Document setup and onboarding procedures
+- Provide troubleshooting guides
+- Include architectural diagrams and explanations
+
+## 5. Content Management
+
+### 5.1 Content Management System
+- Use Contentful as the headless CMS for application content
+- Separate content from presentation layer
+- Structure content in a reusable and flexible manner
+- Define clear content models and relationships
+
+### 5.2 User Documentation
+- Create end-user documentation where applicable
+- Include screenshots and step-by-step instructions
+- Maintain FAQ sections for common issues
+- Update documentation based on user feedback
+
+## 6. Documentation Feedback and Improvement
+
+### 6.1 User Feedback
+- Provide mechanisms for users to comment on documentation
+- Use feedback to identify concepts needing further explanation
+- Utilize the `x-links` field to include paths for consumer feedback
+
+### 6.2 Continuous Improvement
+- Regularly audit documentation for accuracy and completeness
+- Update documentation based on common support questions
+- Improve examples based on user feedback
+- Ensure documentation evolves with the software
+
+

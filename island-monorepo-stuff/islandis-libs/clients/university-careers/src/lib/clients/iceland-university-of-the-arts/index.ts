@@ -1,0 +1,7 @@
+export type { StudentTranscriptApi as LHIApi } from './gen/fetch'
+export type { StudentTrackInstitution as LHIStudentTrackInstitution } from './gen/fetch'
+export type { StudentTrack as LHIStudentTrack } from './gen/fetch'
+export type { NemandiGetLocaleEnum as LHILocale } from './gen/fetch'
+export type { NemandiFerillFerillFileTranscriptGetLocaleEnum as LHITranscriptLocale } from './gen/fetch'
+export type { NemandiFerillFerillGetLocaleEnum as LHIFerillLocale } from './gen/fetch'
+export * from './icelandUniversityOfTheArtsCareerClient.config'

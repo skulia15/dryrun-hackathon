@@ -1,0 +1,120 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# API Naming Conventions
+
+## General Principles
+
+- Names used in APIs should be:
+  - Simple
+  - Intuitive
+  - Consistent
+  - In British English
+
+- Aim for names that most consumers can easily understand
+- Use the project glossary when translating Icelandic concepts to English
+- Use commonly accepted abbreviations for brevity (e.g., "API" instead of "Application Programming Interface")
+- Use intuitive, familiar terminology (e.g., "delete" instead of "erase")
+- Use the same name for the same concept throughout the API ecosystem
+
+## Avoiding Ambiguity
+
+- Avoid name overloading - use different names for different concepts
+- Avoid overly general names that are ambiguous in context
+- Use specific names that accurately describe the API concept
+- Be cautious with names that may conflict with programming language keywords
+
+### Examples of Poor Names
+```
+Info        // info about what?
+Service     // service for what?
+Application // application for what?
+```
+
+### Examples of Good Names
+```
+OrderStatus    // Info about Order status
+OrderService   // Service that works with the Order resource
+PaternityLeave // Application data for paternity leave application
+```
+
+## Resource Naming
+
+- Resource names should be singular nouns
+- Use PascalCase for resource names
+
+### Examples of Poor Resource Names
+```
+Users
+user
+Paternityleave
+```
+
+### Examples of Good Resource Names
+```
+User
+PaternityLeave
+```
+
+## URI Structure
+
+URI components: scheme, authority, path, query, and fragment
+
+```
+https://example.com:8042/over/there?name=ferret#nose
+scheme     authority       path        query   fragment
+```
+
+### URI Path Rules
+
+- Use plural form of the singular noun for resource names and collection IDs in paths
+- Use lowercase letters for URI paths
+- Use hyphens (-) to improve readability of concatenated resource names
+- Use forward slash (/) to indicate hierarchical relationship between resources
+- Do not end a path with a trailing forward slash (/)
+- Do not use underscores (_) as they can be partially hidden in some browsers
+
+### Query Parameter Naming
+
+- Use camelCase for query parameter names
+
+## Field Naming
+
+- Resource field names should be clear and descriptive
+- Use camelCase for field names
+- Fields representing arrays or lists should be named as plural nouns
+
+### Examples of Poor Field Naming
+```yaml
+User:
+  type: object
+  properties:
+    Name:        # PascalCase instead of camelCase
+      type: string
+    DisplayName: # PascalCase instead of camelCase
+      type: string
+    dspName:     # unclear abbreviation
+      type: string
+    Email:       # PascalCase instead of camelCase
+      type: string
+    child:       # singular for an array
+      type: array
+```
+
+### Examples of Good Field Naming
+```yaml
+User:
+  type: object
+  properties:
+    name:
+      type: string
+    displayName:
+      type: string
+    email:
+      type: string
+    children:     # plural for an array
+      type: array
+```
+

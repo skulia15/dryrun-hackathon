@@ -1,0 +1,83 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Resource-Oriented Design
+
+## Core Principles
+
+- Focus on resources (data) as the central element of API design
+- Build APIs around resources and their representations
+- Use standard web technologies (HTTP, URI) according to their design principles
+- Prioritize simple, coherent interfaces that are easy to use and maintain
+
+## Resource-Oriented Architecture (ROA)
+
+### Four Key Concepts
+
+1. **Resources**: The core data entities exposed by the API
+2. **Names (URIs)**: Unique identifiers for resources
+3. **Representations**: Format of the resource data (JSON, XML, etc.)
+4. **Links**: Connections between resources
+
+### Four Properties
+
+1. **Addressability**: Every resource must have a unique URI
+2. **Statelessness**: Requests should contain all information needed
+3. **Connectedness**: Resources should link to related resources
+4. **Uniform Interface**: Use standard HTTP methods consistently
+
+## Design Process
+
+1. Determine resource types the API will provide
+2. Identify relationships between resources
+3. Design resource naming schemes based on types and relationships
+4. Define resource schemas
+5. Attach appropriate methods to resources (using standard HTTP verbs)
+
+## Resource Hierarchy
+
+- **Resource**: Has state and zero or more sub-resources
+- **Collection**: Contains a list of resources of the same type
+
+```
+my-service.island.is/v1/users                 (Collection)
+my-service.island.is/v1/users/123             (Resource)
+my-service.island.is/v1/users/123/photos      (Collection)
+my-service.island.is/v1/users/123/photos/456  (Resource)
+```
+
+## Resource Naming Conventions
+
+- **Resource Name Components**:
+  - API service name
+  - Resource type (Collection ID)
+  - Resource identifier (Resource ID)
+  - Parent resource name (if applicable)
+
+- **Collection IDs**:
+  - Must be plural form of the resource noun
+  - Example: `users`, `photos`, `documents`
+
+- **Resource IDs**:
+  - Typically assigned by the API service
+  - Should be immutable
+  - May accept custom IDs from clients if appropriate
+
+## Examples of Valid Resource Names
+
+```
+my-service.island.is/v1/users/1               # User resource
+my-service.island.is/v1/users/1/photos/1      # Photo resource belonging to user
+```
+
+## Best Practices
+
+- Design resource hierarchies to reflect natural relationships
+- Keep URIs clean and intuitive
+- Use proper HTTP methods for operations on resources
+- Return appropriate HTTP status codes
+- Include links to related resources when applicable
+- Maintain consistency in naming and structure
+

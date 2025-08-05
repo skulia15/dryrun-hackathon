@@ -1,0 +1,167 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Architecture Patterns
+
+## 1. Project Structure
+
+### 1.1 Monorepo Organization
+```
+project-root/
+├── apps/                    # Deployable applications
+│   ├── web/                 # Web frontend
+│   ├── api/                 # API backend
+│   └── admin/               # Admin panel
+├── libs/                    # Shared libraries
+│   ├── ui/                  # UI components
+│   ├── api-client/          # API client library
+│   ├── utils/               # Shared utilities
+│   └── models/              # Shared domain models
+├── tools/                   # Build and dev tools
+└── package.json             # Root package.json
+```
+
+### 1.2 Application Structure
+```
+app-root/
+├── components/              # UI components
+│   ├── layout/              # Layout components
+│   └── shared/              # Shared components
+├── hooks/                   # Custom React hooks
+├── services/                # API and service layer
+├── src/                     # Next.js App router
+├── styles/                  # Global styles
+├── utils/                   # Utility functions
+├── types/                   # TypeScript types/interfaces
+├── constants/               # Constants and configuration
+└── public/                  # Static assets
+```
+
+## 2. Frontend Architecture
+
+### 2.1 Component Hierarchy
+- Use atomic design principles:
+  - **Atoms**: Basic UI elements (buttons, inputs)
+  - **Molecules**: Groups of atoms (form fields, cards)
+  - **Organisms**: Groups of molecules (forms, headers)
+  - **Templates**: Page layouts without content
+  - **Pages**: Specific instances of templates
+
+### 2.2 State Management
+- Local component state: `useState` for component-specific state
+- Shared state: React Context for state shared across components
+- Form state: Use form libraries for complex forms
+- Server state: Use React Query for API data and caching
+
+### 2.3 Data Flow
+```
+┌────────────────┐    ┌────────────────┐    ┌────────────────┐
+│   Component    │    │  API Client    │    │   API Server   │
+│                │    │                │    │                │
+│ UI Interaction ├───►│  Data Fetching ├───►│  API Handler   │
+│                │    │                │    │                │
+│ State Updates  │◄───┤  Data Return   │◄───┤  Data Return   │
+│                │    │                │    │                │
+└────────────────┘    └────────────────┘    └────────────────┘
+```
+
+## 3. Backend Architecture
+
+### 3.1 NestJS Structure
+```
+src/
+├── main.ts                  # Application entry point
+├── app.module.ts            # Root module
+├── modules/                 # Feature modules
+│   ├── users/               # Users module
+│   │   ├── dto/             # Data Transfer Objects
+│   │   ├── entities/        # Database entities
+│   │   ├── users.controller.ts # REST controller
+│   │   ├── users.service.ts # Business logic
+│   │   ├── users.resolver.ts # GraphQL resolver
+│   │   └── users.module.ts  # Module definition
+│   └── auth/                # Authentication module
+├── common/                  # Shared code
+│   ├── decorators/         # Custom decorators
+│   ├── filters/            # Exception filters
+│   ├── guards/             # Guards
+│   ├── interceptors/       # Interceptors
+│   └── pipes/              # Transformation/validation pipes
+└── config/                 # Application configuration
+```
+
+### 3.2 API Design Pattern
+- Use Controller → Service → Repository pattern
+- Controllers: Handle HTTP requests/responses
+- Services: Implement business logic
+- Repositories: Handle data access
+- DTOs: Define data transfer object shapes
+- Entities: Define database models
+
+## 4. Code Organization Patterns
+
+### 4.1 Module Pattern
+```typescript
+// Module structure
+export interface UserService {
+  getUser(id: string): Promise<User>;
+  createUser(data: CreateUserDto): Promise<User>;
+}
+
+// Implementation
+export class UserServiceImpl implements UserService {
+  constructor(private readonly userRepository: UserRepository) {}
+  
+  async getUser(id: string): Promise<User> {
+    return this.userRepository.findById(id);
+  }
+  
+  async createUser(data: CreateUserDto): Promise<User> {
+    // Implement business logic
+    return this.userRepository.create(data);
+  }
+}
+
+// Module registration
+@Module({
+  providers: [
+    {
+      provide: 'UserService',
+      useClass: UserServiceImpl
+    }
+  ],
+  exports: ['UserService']
+})
+export class UserModule {}
+```
+
+### 4.2 Repository Pattern
+```typescript
+// Repository interface
+export interface UserRepository {
+  findById(id: string): Promise<User>;
+  findAll(): Promise<User[]>;
+  create(data: CreateUserDto): Promise<User>;
+  update(id: string, data: UpdateUserDto): Promise<User>;
+  delete(id: string): Promise<void>;
+}
+
+// Implementation for specific database
+@Injectable()
+export class SequelizeUserRepository implements UserRepository {
+  constructor(
+    @InjectModel(UserModel)
+    private userModel: typeof UserModel
+  ) {}
+  
+  async findById(id: string): Promise<User> {
+    const user = await this.userModel.findByPk(id);
+    if (!user) throw new NotFoundException(`User with ID ${id} not found`);
+    return user;
+  }
+  
+  // Other methods...
+}
+```

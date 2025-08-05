@@ -1,0 +1,49 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Code Quality Standards
+
+## Static Analysis
+- Use ESLint for static code analysis
+- Configure project-specific linting rules
+- Enforce consistent coding styles
+- Address all linting warnings and errors
+
+## Code Formatting
+- Use Prettier for automated code formatting
+- Maintain consistent formatting across the codebase
+- Configure formatting rules in project configuration
+- Run formatting as part of the development workflow
+
+## Testing
+- Use Jest for unit and integration testing
+- Implement Playwright for end-to-end testing
+- Write tests for all new functionality
+- Maintain high test coverage for critical code paths
+
+## Type Safety
+- Leverage TypeScript's static typing
+- Define proper interfaces and types
+- Avoid using `any` type where possible
+- Generate types from schemas (GraphQL, OpenAPI)
+
+## Code Reviews
+- Conduct thorough code reviews for all changes
+- Check for proper error handling
+- Verify security considerations
+- Ensure code is maintainable and follows best practices
+
+## Metrics and Monitoring
+- Track code quality metrics
+- Monitor test coverage over time
+- Identify areas that need improvement
+- Set quality gates for CI/CD pipelines
+
+## Refactoring
+- Continuously improve code quality through refactoring
+- Address technical debt proactively
+- Follow the boy scout rule: leave the code better than you found it
+- Document significant refactoring decisions
+

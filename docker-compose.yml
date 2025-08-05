@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    container_name: hackathon-pg
+    restart: unless-stopped
+    ports:
+      - '5432:5432' # <hostPort>:<containerPort>
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hackathon_app_dev
+    volumes:
+      - db_data:/var/lib/postgresql/data # persist across restarts
+
+volumes:
+  db_data:

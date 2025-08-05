@@ -1,0 +1,58 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Data Definitions and Standards
+
+## Text Encoding
+- All APIs MUST represent text in UTF-8 encoding (RFC3629)
+- Ensure proper encoding handling in all data processing
+
+## JSON Formatting
+- JSON text MUST be encoded using UTF-8 as per RFC8259
+- JSON can only represent four primitive types: strings, numbers, booleans, and null
+- JSON can also represent two structured types: objects and arrays
+- Complex concepts like Date and Time must be represented using these basic types
+- Follow proper JSON serialization for all API responses
+
+## Icelandic National Identifier
+- Icelandic individuals are identified by a national identifier called "kennitala"
+- Always use the name `nationalId` when referring to this identifier in code, URIs, requests, or responses
+- Always store and transmit the value in the format `##########` (10 digits without hyphen)
+- User interfaces may display the value in the format `######-####` for readability
+
+## Language and Currency Standards
+- Use ISO-639-1 (two letter codes) for specifying languages
+- Use ISO-4217 standard for specifying currency codes
+- Represent amounts using the format `[0-9]+(.[0-9]+)?`
+- Always separate amount and currency into different fields
+- Example amount: `1250.23`
+
+## Date and Time Formatting
+- Represent date and time values as strings following RFC3339 (profile of ISO 8601)
+- Use the format `yyyy-MM-ddThh:mm:ss.sssZ` where:
+  - `yyyy`: year (four digits)
+  - `MM`: month (two digits, 01-12)
+  - `dd`: day (two digits, 01-31)
+  - `hh`: hour (two digits, 00-23)
+  - `mm`: minute (two digits, 00-59)
+  - `ss`: second (two digits, 00-59)
+  - `sss`: fraction of a second (one or more digits)
+  - `Z`: UTC time zone offset (Z for UTC, or ±hh:mm)
+- Icelandic local time can be represented with Z (UTC +00:00)
+- Examples:
+  - `1985-04-12T23:20:50.52Z`: 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC
+  - `1996-12-19T16:39:57-08:00`: 39 minutes and 57 seconds after the 16th hour of December 19th, 1996 with an offset of -08:00 from UTC
+
+## Timestamp Metadata
+- All returned data MUST contain the field `createdTimestamp`
+- The `createdTimestamp` value should be the date and time when the data was created
+- This is essential for caching rules and determining when data should be considered obsolete
+- Follow the same date/time format as specified above
+
+## Data Validation
+- Validate all data against these standards before processing
+- Reject malformed data with appropriate error messages
+- Ensure data transformations maintain compliance with these standards
+

@@ -1,0 +1,50 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Security Standards
+
+## General Security Requirements
+- Process sensitive and Personally Identifiable Information (PII) with highest security standards
+- Follow Open Web Application Security Project (OWASP) guidelines
+- Comply with ISO 27001 family of standards for hosting and operations
+- Adhere to security policies from the Security Council of the Ministry of Transport and Local Government
+
+## Development Security
+- Conduct security code reviews during pull request process
+- Implement static code analysis for security vulnerabilities
+- Maintain dependency scanning for known vulnerabilities
+- Enforce secure coding practices
+
+## Authentication and Authorization
+- Implement proper authentication mechanisms
+- Apply principle of least privilege for authorization
+- Secure all API endpoints
+- Implement proper session management
+- Use secure token handling
+
+## Data Protection
+- Encrypt sensitive data in transit and at rest
+- Implement proper data retention policies
+- Secure database access and connections
+- Apply data minimization principles
+
+## Infrastructure Security
+- Secure containerized environments
+- Implement network security controls
+- Configure proper firewall rules
+- Regular patching and updates
+
+## Security Testing
+- Conduct regular security assessments
+- Perform third-party security audits
+- Implement penetration testing
+- Simulate security incident scenarios
+
+## Incident Response
+- Maintain a security incident response plan
+- Document security incident handling procedures
+- Train team members on security incident response
+- Regular security drills and exercises
+

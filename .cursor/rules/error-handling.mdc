@@ -1,0 +1,79 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Error Handling Standards
+
+## General Requirements
+- When an error occurs, APIs must return errors in an informative and structured manner
+- Use appropriate HTTP status codes (4xx for client errors, 5xx for server errors)
+- Include error details in the response body
+- Follow the Problem Details standard as described in IETF RFC7807
+
+## Response Format
+- Use the `application/problem+json` content type in the HTTP Content-Type header
+- Structure error responses as Problem Details objects
+- Return appropriate HTTP status codes that match the `status` field in the response
+
+## Problem Details Object Fields
+- `type` (string, **Required**): URI reference identifying the problem type
+  - Should provide human-readable documentation when dereferenced
+- `title` (string, **Highly Recommended**): Short human-readable summary of the problem
+  - Should not change from occurrence to occurrence of the same error
+- `status` (number, **Highly Recommended**): The HTTP status code for this occurrence
+  - Must match the actual HTTP status code returned
+- `detail` (string, Optional): Human-readable explanation of the specific problem
+  - May differ between occurrences of the same error type
+- `instance` (string, Optional): URI reference identifying the specific error occurrence
+
+## Custom Extensions
+- Problem Details objects may include custom extensions specific to your API
+- Common extensions include:
+  - `traceId` (string): Identifier for tracing the error in logs
+  - `params` (array): Parameters being used when the error occurred
+
+## Examples
+
+### Simple Error Response
+```json
+{
+  "type": "https://example.com/probs/out-of-credit",
+  "title": "You do not have enough credit.",
+  "status": 403,
+  "detail": "Your current balance is 30, but that costs 50.",
+  "instance": "/account/12345/msgs/abc"
+}
+```
+
+### Error Response With Extensions
+```json
+{
+  "type": "https://example.com/probs/out-of-credit",
+  "title": "You do not have enough credit.",
+  "status": 403,
+  "detail": "Your current balance is 30, but that costs 50.",
+  "instance": "/account/12345/msgs/abc",
+  "traceId": "7kHPSP_X0W1R0fo5h0fG",
+  "balance": 30,
+  "accounts": [
+    {
+      "owner": 587,
+      "path": "/account/12345"
+    },
+    {
+      "owner": 587,
+      "path": "/account/67890"
+    }
+  ]
+}
+```
+
+## Implementation Guidelines
+- Document all error types returned by your API
+- Ensure error types are consistent across related operations
+- Provide sufficient detail to help clients diagnose issues
+- Don't include sensitive information in error responses
+- Consider maintaining a centralized registry of error types
+
+

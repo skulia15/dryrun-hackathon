@@ -1,0 +1,294 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# API Naming Standards
+
+## 1. General Principles
+
+- Names used in APIs should be:
+  - Simple
+  - Intuitive
+  - Consistent
+  - In British English
+
+- Aim for names that most consumers can easily understand
+- Use the project glossary when translating Icelandic concepts to English
+- Use commonly accepted abbreviations for brevity (e.g., "API" instead of "Application Programming Interface")
+- Use intuitive, familiar terminology (e.g., "delete" instead of "erase")
+- Use the same name for the same concept throughout the API ecosystem
+
+## 2. Avoiding Ambiguity
+
+- Avoid name overloading - use different names for different concepts
+- Avoid overly general names that are ambiguous in context
+- Use specific names that accurately describe the API concept
+- Be cautious with names that may conflict with programming language keywords
+
+### Examples of Poor Names
+```
+Info        // info about what?
+Service     // service for what?
+Application // application for what?
+```
+
+### Examples of Good Names
+```
+OrderStatus    // Info about Order status
+OrderService   // Service that works with the Order resource
+PaternityLeave // Application data for paternity leave application
+```
+
+## 3. REST API Naming Conventions
+
+### 3.1 Resource Naming
+
+- Resource names should be singular nouns
+- Use PascalCase for resource names in schemas/definitions
+
+#### Examples of Poor Resource Names
+```
+Users
+user
+Paternityleave
+```
+
+#### Examples of Good Resource Names
+```
+User
+PaternityLeave
+```
+
+### 3.2 URI Structure
+
+URI components: scheme, authority, path, query, and fragment
+
+```
+https://example.com:8042/over/there?name=ferret#nose
+scheme     authority       path        query   fragment
+```
+
+#### URI Path Rules
+
+- Use plural form of the singular noun for resource names and collection IDs in paths
+- Use lowercase letters for URI paths
+- Use hyphens (-) to improve readability of concatenated resource names
+- Use forward slash (/) to indicate hierarchical relationship between resources
+- Do not end a path with a trailing forward slash (/)
+- Do not use underscores (_) as they can be partially hidden in some browsers
+
+#### Query Parameter Naming
+
+- Use camelCase for query parameter names
+
+### 3.3 Field Naming
+
+- Resource field names should be clear and descriptive
+- Use camelCase for field names
+- Fields representing arrays or lists should be named as plural nouns
+
+#### Examples of Poor Field Naming
+```yaml
+User:
+  type: object
+  properties:
+    Name:        # PascalCase instead of camelCase
+      type: string
+    DisplayName: # PascalCase instead of camelCase
+      type: string
+    dspName:     # unclear abbreviation
+      type: string
+    Email:       # PascalCase instead of camelCase
+      type: string
+    child:       # singular for an array
+      type: array
+```
+
+#### Examples of Good Field Naming
+```yaml
+User:
+  type: object
+  properties:
+    name:
+      type: string
+    displayName:
+      type: string
+    email:
+      type: string
+    children:     # plural for an array
+      type: array
+```
+
+## 4. GraphQL Naming Conventions
+
+### 4.1 Case Styles
+
+- **Field names**: Use `camelCase`
+  - Aligns with JavaScript, Java, Kotlin, and Swift conventions
+  - Examples: `dogName`, `ownerAddress`, `isActive`
+
+- **Type names**: Use `PascalCase`
+  - Matches class definition conventions in common languages
+  - Examples: `Dog`, `Person`, `QueryResponse`
+
+- **Enum names**: Use `PascalCase`
+  - Examples: `Animal`, `UserRole`, `PetType`
+
+- **Enum values**: Use `ALL_CAPS`
+  - Similar to constants in most languages
+  - Examples: `DOG`, `CAT`, `ADMIN_ROLE`
+
+### 4.2 Input Objects
+
+- Use a single, required, unique input object type as an argument
+  - Makes execution easier on the client
+  - Allows for future extensibility without breaking changes
+  - Name input objects with a descriptive suffix like `Input`
+
+```graphql
+query DogQuery {
+  dog(input: DogQueryInput!) {
+    id
+  }
+}
+
+mutation PetDogMutation {
+  petDog(input: PetDogInput!) {
+    id
+  }
+}
+```
+
+### 4.3 Query Naming
+
+- Name queries to match the shape of the expected result
+- The query structure should mirror the response structure
+
+```graphql
+query {
+  dog {
+    id
+  }
+}
+```
+
+Will result in:
+
+```json
+{
+  "data": {
+    "dog": {
+      "id": "123"
+    }
+  }
+}
+```
+
+- Enable nested field selection for related objects
+
+```graphql
+query {
+  dog {
+    id
+    owner {
+      id
+    }
+  }
+}
+```
+
+### 4.4 Pagination
+
+- For lists, use plural names in the schema
+- Follow a simplified version of Relay's connection pattern
+
+```graphql
+query {
+  dog {
+    id
+    owners(first: 10, after: $endCursor) {
+      count
+      items {
+        id
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+```
+
+### 4.5 Mutation Naming
+
+- Make mutations as specific as possible
+- Represent semantic actions that might be taken by the user
+- Name mutations with verb first, then the object (noun) if applicable
+  - Prefer `createAnimal` over `animalCreate`
+
+```graphql
+mutation {
+  createAnimal(input: CreateAnimalInput!) {
+    id
+  }
+}
+```
+
+### 4.6 GraphQL Examples
+
+#### Type Definition
+
+```graphql
+type Dog {
+  id: String!
+  name: String!
+  breed: String
+  owner: Person
+}
+
+enum Animal {
+  DOG
+  CAT
+  BIRD
+}
+```
+
+#### Query
+
+```graphql
+query DogQuery {
+  dog(input: DogQueryInput!) {
+    id
+    name
+    breed
+  }
+}
+```
+
+#### Mutation
+
+```graphql
+mutation UpdateDogMutation {
+  updateDog(input: UpdateDogInput!) {
+    id
+    name
+    breed
+  }
+}
+```
+
+## 5. Consistency Between REST and GraphQL
+
+- Use consistent naming across REST and GraphQL APIs
+- Maintain the same resource/entity names between both API paradigms
+- Resource/entity fields should use camelCase in both REST and GraphQL
+- When exposing the same data through both API types, field names should match
+
+### Examples of Consistent Naming
+```
+REST API: GET /users/{id} returns { "id": "123", "fullName": "John Doe", "emailAddress": "john@example.com" }
+GraphQL: query { user(id: "123") { id, fullName, emailAddress } }
+```
+

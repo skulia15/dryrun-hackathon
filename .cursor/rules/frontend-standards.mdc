@@ -1,0 +1,55 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Frontend Development Standards
+
+## Technology Stack
+- TypeScript for type safety and improved developer experience
+- React for component-based UI development
+- NextJS for routing and server-side rendering
+- Vanilla Extract for TypeScript-based styling
+- Storybook for component documentation and testing
+- Apollo Client for GraphQL data fetching
+- GraphQL Code Generator for type-safe API interactions
+
+## Testing Requirements
+- Playwright for end-to-end browser tests
+- Jest for unit and integration tests
+- Priority on E2E tests that verify complete user flows
+- Test components in isolation using Storybook
+
+## Component Guidelines
+- Create reusable UI components following design system principles
+- Document all components in Storybook
+- Ensure components are accessible according to WCAG 2.1 Level AAA
+- Test components across supported browsers and devices
+- Use Vanilla Extract for consistent styling in TypeScript
+
+## Application Structure
+- Implement as standalone SPAs using NextJS
+- Integrate with backend through GraphQL APIs using Apollo Client
+- Maintain clear separation between UI and business logic
+- Follow NextJS project structure conventions
+
+## Performance Considerations
+- Optimize bundle size through code splitting
+- Implement efficient rendering strategies
+- Follow performance best practices for React applications
+- Test performance on lower-end devices
+- Utilize NextJS features for optimal loading performance
+
+## Accessibility
+- Support keyboard navigation
+- Implement proper ARIA attributes
+- Test with screen readers
+- Ensure color contrast meets requirements
+- Support text resizing up to 200%
+
+## Browser Compatibility
+- Support all browsers with >1% usage in Iceland according to StatCounter
+- Implement graceful degradation for older browsers
+- Test responsive design across various screen sizes
+
+

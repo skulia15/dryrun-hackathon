@@ -1,0 +1,62 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Architecture Guidelines
+
+## Frontend Applications
+- Implement solutions as standalone frontend applications (SPAs or mobile apps)
+- Integrate with backend services through API interfaces
+- Clear separation between frontend and backend for richer UX and reduced coupling
+- Use TypeScript for strong typing
+- Use React as the primary frontend framework
+- Add reusable UI components to Storybook
+- Use Playwright for automated interface tests
+- Use Jest for unit and integration tests
+
+## Backend Architecture
+- Implement backends in TypeScript using Node.js
+- Provide GraphQL interfaces for frontend clients
+- Design schemas independent of implementation details
+- Implement complex backend logic as REST microservices
+- Store specific data in microservices
+- Consider using message bus to reduce coupling between services
+
+## Development Workflow
+- Write code in TypeScript for compiler validation
+- Maintain automated tests with focus on E2E testing
+- Deploy changes to test environments before production
+- Use GitHub for all development
+- Submit all code to the monorepo for improved collaboration and code reuse
+
+## Cloud Hosting
+- Host solutions in containerized cloud environment using Docker and Kubernetes
+- Use AWS infrastructure with open-source databases and tools to avoid vendor lock-in
+- Secure virtual private network for sensitive services
+- X-Road Security Server for government integrations
+
+## Accessibility
+- Follow Web Content Accessibility Guidelines (WCAG)
+- Aim for Level AAA of WCAG version 2.1
+- Test interfaces on different devices and browsers with >1% usage in Iceland
+- Support efficient reporting system for accessibility issues
+
+## Open Source
+- Develop new software as free and open-source when possible
+- Use permissive open-source licenses (MIT for code, CC BY 4.0 for documentation)
+- Promote better documentation across the board
+- Support external contributions
+
+## Security
+- Process sensitive data with security as a priority
+- Be familiar with OWASP vulnerabilities and attacks
+- Follow ISO 27001 standards for hosting and operations
+- Conduct regular security assessments and third-party audits
+- Follow the latest security policies from the Security Council
+
+## Localization
+- Build localization support into all solutions
+- Provide content in Icelandic and English at minimum
+- Follow European regulation Single Digital Gateway for translation requirements
+

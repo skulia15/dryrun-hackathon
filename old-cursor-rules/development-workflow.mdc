@@ -1,0 +1,48 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Development Workflow Standards
+
+## Code Repository
+- All code must be submitted to the monorepo on GitHub
+- Follow established directory structure and organization patterns
+- Leverage code reuse across the organization
+
+## Continuous Integration
+- Write automated tests for all new features
+- Focus on E2E tests that verify complete user flows
+- Run tests automatically on each commit
+- Maintain high test coverage
+
+## Continuous Delivery
+- Deploy changes to testing environment before production
+- Enable stakeholders to review implementations before release
+- Implement automated deployment pipelines
+- Use feature flags for controlled rollouts when appropriate
+
+## Code Reviews
+- All code changes must be reviewed by at least one other developer
+- Follow established code review guidelines
+- Check for security, performance, and accessibility issues
+- Verify test coverage for new code
+
+## Quality Assurance
+- Test changes in appropriate environments before production
+- Verify accessibility requirements are met
+- Conduct cross-browser and cross-device testing
+- Check for performance regressions
+
+## Documentation
+- Document all APIs
+- Create and maintain technical documentation
+- Document architecture decisions in ADRs (Architecture Decision Records)
+- Maintain up-to-date README files for all projects
+
+## Monitoring and Observability
+- Implement appropriate logging
+- Set up monitoring and alerting
+- Create dashboards for service health and performance
+- Track and analyze errors in production
+

@@ -1,0 +1,7 @@
+export type { StudentTranscriptApi as LbhiApi } from './gen/fetch'
+export type { StudentTrackInstitution as LbhiStudentTrackInstitution } from './gen/fetch'
+export type { StudentTrack as LbhiStudentTrack } from './gen/fetch'
+export type { NemandiGetLocaleEnum as LbhiLocale } from './gen/fetch'
+export type { NemandiFerillFerillFileTranscriptGetLocaleEnum as LbhiTranscriptLocale } from './gen/fetch'
+export type { NemandiFerillFerillGetLocaleEnum as LbhiFerillLocale } from './gen/fetch'
+export * from './agriculturalUniversityOfIcelandCareerClient.config'

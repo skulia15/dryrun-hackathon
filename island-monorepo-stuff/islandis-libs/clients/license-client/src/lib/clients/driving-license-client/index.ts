@@ -1,0 +1,6 @@
+export type { DrivingLicenseClient } from './services/drivingLicenseClient.service'
+export type { DrivingLicenseUpdateClient } from './services/drivingLicenseUpdateClient.service'
+export type { DrivingDigitalLicenseClientConfig } from './drivingLicenseClient.config'
+export type { DrivingClientModule } from './modules/drivingLicenseClient.module'
+export type { DrivingUpdateClientModule } from './modules/drivingLicenseUpdateClient.module'
+export type { DrivingLicenseVerifyExtraData } from './drivingLicenseClient.type'

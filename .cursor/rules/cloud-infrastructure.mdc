@@ -1,0 +1,59 @@
+---
+description: Cloud Infrastructure Standards, Containerization
+globs: 
+alwaysApply: false
+---
+# Cloud Infrastructure Standards
+
+## Containerization
+- Package applications as Docker containers
+- Follow container best practices for security and efficiency
+- Maintain minimal container images
+- Create proper health checks for containers
+
+## Kubernetes Deployment
+- Deploy applications to Kubernetes clusters
+- Use Helm for Kubernetes deployment configuration
+- Use appropriate resource requests and limits
+- Implement proper liveness and readiness probes
+- Follow the principle of least privilege for service accounts
+
+## AWS Integration
+- Use AWS infrastructure while avoiding vendor lock-in
+- Implement infrastructure as code using tools like Terraform
+- Follow AWS security best practices
+- Utilize managed services where appropriate
+
+## Networking
+- Configure secure virtual private networks
+- Limit external access to sensitive services
+- Set up VPN connections for secure integration with external services
+- Configure X-Road Security Server for government service integration
+- Utilize Straumurinn (Icelandic government X-Road network) for integration with other government systems
+
+## Database Infrastructure
+- Use open-source databases that can be hosted on any cloud
+- Implement proper backup and recovery procedures
+- Configure high availability for critical databases
+- Secure database access and connections
+
+## Monitoring and Alerts
+- Implement comprehensive monitoring
+- Set up alerting for system issues
+- Create operational dashboards
+- Maintain a public status page for transparency
+
+## Security Infrastructure
+- Implement network security controls
+- Secure secrets management
+- Regular security scanning and patching
+- Follow the principle of defense in depth
+
+## CI/CD Pipeline
+- Automate container building and deployment
+- Implement proper testing in the pipeline
+- Configure environment-specific deployments
+- Set up appropriate approval gates
+
+
+

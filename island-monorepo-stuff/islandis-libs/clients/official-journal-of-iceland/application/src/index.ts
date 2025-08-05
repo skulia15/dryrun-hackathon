@@ -1,0 +1,5 @@
+export type { OfficialJournalOfIcelandApplicationClientConfig } from './lib/ojoiApplicationClient.config'
+export type { OfficialJournalOfIcelandApplicationClientModule } from './lib/ojoiApplicationClient.module'
+export type { OfficialJournalOfIcelandApplicationClientService } from './lib/ojoiApplicationClient.service'
+export * from './lib/ojoiApplicationClient.types'
+export * from '../gen/fetch'

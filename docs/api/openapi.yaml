@@ -1,0 +1,156 @@
+openapi: 3.1.1
+info:
+  title: DryRun API
+  description: API for the DryRun Hackathon project
+  version: 1.0.0
+  contact:
+    name: PHI Team
+    email: team@example.com
+    url: https://example.com/team
+  x-category:
+    - personal
+    - official
+  x-pricing:
+    - free
+  x-links:
+    documentation: https://example.com/docs
+    responsibleParty: https://example.com/about
+    bugReport: https://github.com/organization/repo/issues/new
+    featureRequest: https://github.com/organization/repo/issues/new
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local development server
+  - url: https://dryrun-hackathon.vercel.app/api
+    description: Staging server
+
+tags:
+  - name: health
+    description: API health checks
+  - name: auth
+    description: Authentication and authorization
+  - name: graphql
+    description: GraphQL API endpoint
+
+paths:
+  /health:
+    get:
+      summary: Get API health status
+      description: Check if the API and its dependencies are functioning correctly
+      operationId: getHealthStatus
+      tags:
+        - health
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+              example:
+                status: ok
+        '500':
+          description: API health check failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                status: error
+                error: Database connection failed
+
+  /graphql:
+    get:
+      summary: GraphQL Explorer
+      description: Access the GraphQL playground interface for exploring and testing the GraphQL API
+      operationId: getGraphQLPlayground
+      tags:
+        - graphql
+      responses:
+        '200':
+          description: GraphQL playground HTML
+          content:
+            text/html:
+              schema:
+                type: string
+    post:
+      summary: GraphQL API Endpoint
+      description: Execute GraphQL queries and mutations. For detailed GraphQL schema documentation, refer to the GraphQL documentation.
+      operationId: postGraphQLQuery
+      tags:
+        - graphql
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  description: GraphQL query or mutation
+                  example: 'query { resources { id name } }'
+                variables:
+                  type: object
+                  description: Variables for the GraphQL query or mutation
+                operationName:
+                  type: string
+                  description: Name of the operation to execute
+      responses:
+        '200':
+          description: Successful GraphQL response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    description: The data returned by the GraphQL operation
+                  errors:
+                    type: array
+                    description: Any errors that occurred during execution
+                    items:
+                      type: object
+        '400':
+          description: Invalid GraphQL request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          example: error
+        error:
+          type: string
+          description: Error message
+          example: Something went wrong
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token authentication
+
+security:
+  - BearerAuth: []

@@ -1,0 +1,5 @@
+export * from './lib/digitalTachographDriversCardClient.service'
+export * from './lib/digitalTachographDriversCardClient.module'
+export * from './lib/digitalTachographDriversCardClient.types'
+
+export type { DigitalTachographDriversCardClientConfig } from './lib/digitalTachographDriversCardClient.config'

@@ -1,0 +1,46 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Accessibility and Localization Standards
+
+## Accessibility Requirements
+- Follow Web Content Accessibility Guidelines (WCAG)
+- Aim for Level AAA compliance with WCAG 2.1
+- Test with screen readers and assistive technologies
+- Ensure keyboard navigation for all functionality
+- Provide appropriate text alternatives for non-text content
+- Design for users with color vision deficiencies
+- Support text resizing up to 200%
+
+## Accessibility Testing
+- Conduct automated accessibility tests
+- Perform manual accessibility audits for critical interfaces
+- Test with actual assistive technologies
+- Verify compliance with European Commission Implementing Decision (EU) 2018/1524
+
+## Accessibility Reporting
+- Implement an efficient user reporting system for accessibility issues
+- Address reported issues quickly and securely
+- Maintain an accessibility statement on the site
+- Document accessibility features
+
+## Localization Framework
+- Build localization support into all solutions from the beginning
+- Implement a robust i18n framework
+- Design UI to accommodate text expansion in translations
+- Support right-to-left languages where appropriate
+
+## Language Requirements
+- Provide all content in Icelandic as the primary language
+- Include English translations for all content
+- Follow European regulation Single Digital Gateway for additional languages
+- Support all services relevant to cross-border users in multiple languages
+
+## Localization Process
+- Implement a streamlined translation workflow
+- Maintain translation glossaries for consistency
+- Provide context for translators
+- Test translated interfaces thoroughly
+

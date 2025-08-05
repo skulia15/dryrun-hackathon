@@ -1,0 +1,8 @@
+export type { default as AutomatedTests } from './TestPhase/AutomatedTests'
+export type { default as TestPhaseInfoScreen } from './TestPhase/InfoScreen'
+export type { default as TestEnvironment } from './TestPhase/TestEnvironment'
+export type { default as TestEndPoint } from './TestPhase/TestEndPoint'
+export type { default as Review } from './DocumentProvicerApplication/Review'
+export type { default as ProdEnvironment } from './TestPhase/ProdEnvironment'
+export type { default as ProdEndPoint } from './TestPhase/ProdEndpoint'
+export type { default as TechnicalImplementation } from './TestPhase/TechnicalImplementation'

@@ -1,0 +1,58 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Environment Standards
+
+## Environment Types
+
+### Development Environment
+- Used by developers to create and modify APIs
+- Connected to revision control and build processes
+- Contains programming tools for API development
+- Used for initial functionality testing during development
+- Not intended for consumer access
+
+### Test Environment
+- Purpose: Validate functionality before production deployment
+- Used only by API providers, not consumers
+- For automated and manual testing of new and changed code
+- Validates correctness of API functionality
+- Acts as a gate before moving to production or sandbox environments
+
+### Sandbox Environment
+- Purpose: Allow API consumers to test and develop applications
+- Enables consumers to test against supported API versions
+- Used for integration testing by third-party developers
+- May contain either synthetic test data or masked production data
+- Mimics production behavior without affecting real data
+
+### Production Environment
+- The live system hosting the API
+- Contains actual data with proper authentication
+- Used by real consumers for live API calls
+- Subject to strict security, monitoring, and performance standards
+
+## Test Data Types
+
+### Synthetic Test Data
+- Artificially generated data based on the data model
+- Does not contain any actual production data
+- Can be automatically generated through test data generators
+- Useful for testing without privacy or security concerns
+
+### Production Test Data
+- A copy of production database that has been:
+  - Masked or obfuscated to protect sensitive information
+  - Subsetted to include only relevant portions for testing
+- Provides realistic data patterns while protecting privacy
+- Useful for testing data-dependent functionality
+
+## Environment Management Best Practices
+- Maintain consistency between environments
+- Implement proper access controls for each environment
+- Establish clear deployment pipelines between environments
+- Document the purpose and limitations of each environment
+- Ensure test data does not expose sensitive information
+

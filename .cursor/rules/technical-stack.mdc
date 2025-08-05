@@ -1,0 +1,50 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Technical Stack
+
+## General
+- **TypeScript**: Our main programming language, offering strict data types, readable code and built-in error detection
+- **NodeJS**: Runtime environment for JavaScript/TypeScript, used for both server-side applications and development tools
+- **NX**: Tools for managing monorepo structure and code scaffolding
+
+## Frontend
+- **React**: Primary UI framework for building component-based interfaces
+- **NextJS**: Front-end framework providing routing and server-side rendering capabilities
+- **Vanilla Extract**: TypeScript-based CSS-in-JS solution for styling
+- **Storybook**: Tool for developing and documenting React components in isolation
+- **Apollo Client**: GraphQL client for React applications
+- **GraphQL Code Generator**: Utility to generate TypeScript types from GraphQL schemas
+- **Playwright**: Automated browser testing tool for end-to-end tests
+
+## Backend
+- **NestJS**: Server-side framework for NodeJS applications
+- **GraphQL**: API protocol for frontend-backend communication
+- **Sequelize**: Object-Relational Mapper (ORM) for database interactions
+- **OpenAPI Generator**: Tool to generate clients and types from OpenAPI specifications
+
+## Quality Assurance
+- **Jest**: Framework for unit and integration testing
+- **ESLint**: Static code analysis tool for identifying problematic patterns
+- **Prettier**: Code formatter for maintaining consistent style
+
+## Protocols and Specifications
+- **GraphQL**: Query language and runtime for APIs
+- **OpenAPI**: Specification for describing RESTful APIs
+- **OpenID Connect**: Authentication protocol for secure user authentication
+
+## Infrastructure
+- **Docker**: Container platform for packaging applications
+- **Kubernetes**: Container orchestration system for deployment and scaling
+- **Helm**: Package manager for Kubernetes applications
+- **AWS**: Cloud infrastructure provider
+- **X-Road**: Distributed data exchange layer for secure system integration
+- **Straumurinn**: Icelandic government X-Road network
+
+## Content Management and Documentation
+- **Gitbook**: Platform for technical documentation
+- **Contentful**: Headless CMS for application content
+- **Notion.so**: Tool for internal documentation and task management
+

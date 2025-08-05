@@ -1,0 +1,5 @@
+export type { DisabilityLicenseClient } from './services/disabilityLicenseClient.service'
+export type { DisabilityLicenseUpdateClient } from './services/disabilityLicenseUpdateClient.service'
+export type { DisabilityDigitalLicenseClientConfig } from './disabilityLicenseClient.config'
+export type { DisabilityClientModule } from './modules/disabilityLicenseClient.module'
+export type { DisabilityUpdateClientModule } from './modules/disabilityLicenseUpdateClient.module'

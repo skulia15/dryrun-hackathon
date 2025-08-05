@@ -1,0 +1,110 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Island.is Authentication Service (IAS)
+
+## Overview
+Island.is Authentication Service (IAS) is a modern authentication solution built by Digital Iceland for government organizations. It's based on OAuth2 and OpenID Connect standards, providing:
+
+- User authentication
+- Scope-based authorization
+- Delegation functionality (allowing users to act on behalf of others)
+- API authorization across organizational boundaries
+
+## Integration Options
+
+### User Authentication Only
+- Use Authorization Code + PKCE flow
+- Get user claims from ID token or UserInfo endpoint
+- Create your own session cookies for authorization
+- Benefits: Simpler token management, built-in session security
+- Cannot call IAS-authorized APIs
+
+### User Authentication + API Authorization
+- Use confidential client with Authorization Code + PKCE flow
+- Request Refresh Tokens for longer sessions
+- Store tokens securely in backend storage (never in browser)
+- Access Tokens have short lifetime (5 minutes max)
+
+### Client Authentication for APIs
+- Use Client Credentials flow for system-to-system communication
+- Appropriate for queue workers, cron jobs, etc.
+- Client is considered the resource owner
+- Carefully limit scopes and protect credentials
+
+## Authentication Flows
+
+### Authorization Code + PKCE
+1. App creates cryptographic Code Verifier and Code Challenge
+2. App redirects to IAS `/connect/authorize` with parameters
+3. User authenticates via Auðkenni
+4. IAS redirects back with Authorization Code
+5. App exchanges code and verifier for tokens
+6. App uses Access Token to call APIs
+
+### Client Credentials
+1. App sends Client ID and Secret to `/connect/token`
+2. IAS validates credentials and returns Access Token
+3. App uses Access Token to call APIs
+
+## API Authorization
+
+### Token Validation (for API endpoints)
+1. Verify JWT signature using public keys from IAS JWKS endpoint
+2. Validate claims (`iss`, `nbf`, `exp`, `scope`)
+3. Authorize based on token claims
+
+## Session Lifecycle
+
+### Token Session
+- Access Tokens last 5 minutes
+- Refresh Tokens follow configured Inactive/Absolute lifetimes
+- Recommended lifetimes:
+  - Web: 20min inactive/8hrs absolute
+  - Native: 90 days inactive/1yr absolute
+  - Machine clients should not use refresh tokens
+
+### Application Session
+- Sync with Token Session for consistency
+- Clear application session when tokens expire/revoked
+
+### IAS Session
+- Provides Single Sign-On experience
+- Lasts 60 minutes after authentication (8 hours max)
+- Use `prompt=login` to force re-authentication
+- Use RP Initiated Logout to terminate IAS Session
+
+## Scopes and Tokens
+
+### Key IAS Scopes
+- `openid`: Required for authentication, provides basic claims
+- `profile`: Adds name and profile information
+- `offline_access`: Requests a Refresh Token
+
+### Token Handling
+- Access Tokens are JWT bearer tokens (RSA signed)
+- Refresh Tokens use rotation (new token issued after each use)
+- Security breach detection through token chain invalidation
+
+## Delegations
+
+### Delegation Support
+- Legal guardians for underage users
+- Procuring holders for companies
+- Personal representatives for represented users
+- Custom delegations
+
+### Delegation Tokens
+- Subject becomes the delegated identity
+- Actor is the authenticated user
+- Resource servers must validate scope claims
+- Audit both identities to prevent impersonation
+
+### Delegation Types
+- `LegalGuardian`: Based on National Registry
+- `ProcuringHolder`: Based on Company Registry
+- `PersonalRepresentative`: Based on Félags- og vinnumarkaðsráðuneytið
+
+- `Custom`: Created in island.is delegation system

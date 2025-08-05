@@ -1,0 +1,59 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Backend Development Standards
+
+## Technology Stack
+- TypeScript for type safety and code sharing with frontend
+- Node.js as the runtime environment
+- NestJS as the primary server-side framework
+- GraphQL for API interfaces to frontend applications
+- Sequelize as the ORM for database interactions
+- REST for microservice-to-microservice communication
+- OpenAPI Generator for client generation from REST APIs
+
+## API Design
+- Design GraphQL schemas that represent an idealized data model
+- Make schemas independent of implementation details
+- Enable frontend to request exactly the data it needs
+- Document APIs thoroughly
+- Use GraphQL Code Generator for type safety
+
+## Microservices Architecture
+- Implement complex business logic or data storage in dedicated microservices
+- Design services with clear boundaries and responsibilities
+- Consider using message bus for asynchronous communication between services
+- Implement proper error handling and resilience patterns
+- Structure services following NestJS module patterns
+
+## Database Usage
+- Use Sequelize ORM for database interactions
+- Use open-source databases that avoid cloud vendor lock-in
+- Implement data validation at the service level
+- Follow security best practices for data storage
+- Design efficient data models and queries
+
+## Testing Requirements
+- Implement unit tests with Jest
+- Create integration tests for service interactions
+- Set up automated API tests
+- Test error handling and edge cases
+- Maintain high test coverage for critical paths
+
+## Security Considerations
+- Follow OWASP security guidelines
+- Implement proper authentication using OpenID Connect
+- Secure handling of sensitive data
+- Regular security audits and reviews
+- Validate all inputs at the API layer
+
+## Performance
+- Optimize database queries
+- Implement caching where appropriate
+- Monitor service performance
+- Design for horizontal scaling
+
+
+

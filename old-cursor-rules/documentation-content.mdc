@@ -1,0 +1,49 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Documentation and Content Management
+
+## Documentation Platforms
+- Use Gitbook for technical documentation
+- Maintain Notion.so for internal documentation and task management
+- Document architecture and design decisions
+- Keep documentation up-to-date with code changes
+
+## Content Management
+- Use Contentful as the headless CMS for application content
+- Separate content from presentation layer
+- Structure content in a reusable and flexible manner
+- Define clear content models and relationships
+
+## API Documentation
+- Document all GraphQL APIs through schemas
+- Provide OpenAPI specifications for REST endpoints
+- Include examples and use cases for each API
+- Keep API documentation synchronized with implementations
+
+## Component Documentation
+- Document UI components in Storybook
+- Include usage examples and props documentation
+- Demonstrate different states and variations
+- Provide accessibility information for components
+
+## Technical Documentation
+- Maintain clear and concise developer documentation
+- Document setup and onboarding procedures
+- Provide troubleshooting guides
+- Include architectural diagrams and explanations
+
+## User Documentation
+- Create end-user documentation where applicable
+- Include screenshots and step-by-step instructions
+- Maintain FAQ sections for common issues
+- Update documentation based on user feedback
+
+## Documentation Standards
+- Use consistent formatting and style
+- Include version information
+- Regularly review and update documentation
+- Ensure documentation is accessible to the target audience
+

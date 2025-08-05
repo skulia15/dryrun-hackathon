@@ -1,0 +1,6 @@
+export type { PaymentScheduleConditions } from './conditions.model'
+export type { PaymentScheduleDebts } from './debts.model'
+export type { PaymentScheduleDistribution } from './distribution.model'
+export type { PaymentScheduleEmployer } from './employer.model'
+export type { PaymentScheduleInitialSchedule } from './initialSchedule.model'
+export type { PaymentScheduleCompanyConditions } from './companyConditions.model'
